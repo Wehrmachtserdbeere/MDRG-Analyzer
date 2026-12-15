@@ -1,0 +1,904 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="groupBox73.Text" xml:space="preserve">
+    <value>Último abraço em</value>
+  </data>
+  <data name="groupBox74.Text" xml:space="preserve">
+    <value>Última transmissão em</value>
+  </data>
+  <data name="groupBox69.Text" xml:space="preserve">
+    <value>Acordei pela última vez às</value>
+  </data>
+  <data name="groupBox75.Text" xml:space="preserve">
+    <value>Último fora às</value>
+  </data>
+  <data name="groupBox71.Text" xml:space="preserve">
+    <value>Último trabalho realizado em</value>
+  </data>
+  <data name="button2.Text" xml:space="preserve">
+    <value>Mostrar sites</value>
+  </data>
+  <data name="button1.Text" xml:space="preserve">
+    <value>Mostrar Conquistas</value>
+  </data>
+  <data name="groupBox47.Text" xml:space="preserve">
+    <value>Quantidade de fluxos</value>
+  </data>
+  <data name="groupBox53.Text" xml:space="preserve">
+    <value>Cadeia de palavras</value>
+  </data>
+  <data name="groupBox80.Text" xml:space="preserve">
+    <value>Dia da semana</value>
+  </data>
+  <data name="ExtraCreditsText" xml:space="preserve">
+    <value>Os créditos extras vão para
+
+MDRG Discord - Ajuda na codificação
+italy2003 / PixivID: 66835722 - Arte
+bgrmystr2 - Teste de Linux
+Xiaoye - Tradução de chinês, espanhol e português
+Você - Por usar o programa :)
+
+O Criador deste Programa, bem como Xiaoye (Tradução de Chinês, Espanhol, e Português) estão no Servidor Discord do MDRG. Se houver erros de tradução ou traduções em falta, por favor comunique-os na página do GitHub do MDRG Analyzer abrindo uma nova Issue, publicando nesta discussão (https://github.com/Wehrmachtserdbeere/MDRG-Analyzer/discussions/11), ou enviando um ping para mim (@strawberrymk.vi) ou para a Xiaoye (@442877450) no tópico do MDRG Analyzer no Servidor Discord do MDRG.
+
+Se quiser traduzir o programa para outra língua, contacte-me em qualquer um dos dois.</value>
+  </data>
+  <data name="ExtraCreditsCaption" xml:space="preserve">
+    <value>Créditos extra</value>
+  </data>
+  <data name="groupBox51.Text" xml:space="preserve">
+    <value>Os tempos fugiram</value>
+  </data>
+  <data name="tabPage4.Text" xml:space="preserve">
+    <value>Sites</value>
+  </data>
+  <data name="openFileDialogTitle" xml:space="preserve">
+    <value>Selecione um ficheiro .mdrg.</value>
+  </data>
+  <data name="suggestAFeatureToolStripMenuItem.Text" xml:space="preserve">
+    <value>Sugira um recurso</value>
+  </data>
+  <data name="groupBox61.Text" xml:space="preserve">
+    <value>Fim do Vinagre(1)</value>
+  </data>
+  <data name="groupBox56.Text" xml:space="preserve">
+    <value>Tempos Perdidos</value>
+  </data>
+  <data name="groupBox54.Text" xml:space="preserve">
+    <value>Tempos Perdidos</value>
+  </data>
+  <data name="groupBox49.Text" xml:space="preserve">
+    <value>Tempos Perdidos</value>
+  </data>
+  <data name="groupBox17.Text" xml:space="preserve">
+    <value>Luxúria</value>
+  </data>
+  <data name="WeekDaysUnknown" xml:space="preserve">
+    <value>Desconhecido</value>
+  </data>
+  <data name="groupBox18.Text" xml:space="preserve">
+    <value>Simpatia</value>
+  </data>
+  <data name="groupBox32.Text" xml:space="preserve">
+    <value>Stream Donos</value>
+  </data>
+  <data name="groupBox40.Text" xml:space="preserve">
+    <value>Hora do jogo</value>
+  </data>
+  <data name="saveFilesChoosingBox.Text" xml:space="preserve">
+    <value>Salvar ficheiros</value>
+  </data>
+  <data name="tabPage8.Text" xml:space="preserve">
+    <value>Guardar edição</value>
+  </data>
+  <data name="saveEditGroupBox.Text" xml:space="preserve">
+    <value>Guardar edição</value>
+  </data>
+  <data name="saveButton.Text" xml:space="preserve">
+    <value>Guardar (Substitui o guardar atual!)</value>
+  </data>
+  <data name="groupBox26.Text" xml:space="preserve">
+    <value>Estágio do jogo</value>
+  </data>
+  <data name="groupBox3.Text" xml:space="preserve">
+    <value>Valores do Jogador</value>
+  </data>
+  <data name="tabPage2.Text" xml:space="preserve">
+    <value>Informações do jogador</value>
+  </data>
+  <data name="groupBox2.Text" xml:space="preserve">
+    <value>Versão do jogo</value>
+  </data>
+  <data name="EditInfoButtonText" xml:space="preserve">
+    <value>A opção Salvar edição foi adicionada, divirta-se!</value>
+  </data>
+  <data name="groupBox5.Text" xml:space="preserve">
+    <value>Conquistas diversas</value>
+  </data>
+  <data name="groupBox25.Text" xml:space="preserve">
+    <value>Valores diversos</value>
+  </data>
+  <data name="tabPage7.Text" xml:space="preserve">
+    <value>Informações diversas</value>
+  </data>
+  <data name="WeekDaysSunday" xml:space="preserve">
+    <value>Domingo</value>
+  </data>
+  <data name="groupBox45.Text" xml:space="preserve">
+    <value>Guardar Slot</value>
+  </data>
+  <data name="groupBox44.Text" xml:space="preserve">
+    <value>Guardar Slot</value>
+  </data>
+  <data name="groupBox43.Text" xml:space="preserve">
+    <value>Guardar Slot</value>
+  </data>
+  <data name="groupBox14.Text" xml:space="preserve">
+    <value>Guardar Slot</value>
+  </data>
+  <data name="BackupSuccessText" xml:space="preserve">
+    <value>Cópia de segurança concluída com êxito! A sua cópia de segurança é guardada como: </value>
+  </data>
+  <data name="GuideAndInstructionsText" xml:space="preserve">
+    <value>Criar cópia de segurança: Esta é a primeira coisa que deve fazer. Irá criar uma cópia de segurança e não substituí-la (a não ser que tenha mais de 2147483647 cópias de segurança, o que dará erro... Eu acho).
+
+
+Siga a numeração da entrada. Por exemplo: Se o valor for “42.927”, use um valor decimal como “83.145”.
+
+
+Não se sabe se os caracteres especiais quebram os Nomes, por isso, por segurança, utilize apenas letras “A-Z” e “a-z”. Se tiveres tempo para testar, abre uma issue com as tuas descobertas sobre o que funciona e o que não funciona.
+
+
+Recomenda-se que não alteres a Fase do Jogo.
+
+
+Se um valor tiver um asterisco ao lado, ele tem algum tipo de problema associado. O(s) problema(s) será(ão) listado(s) na parte inferior do separador.
+
+
+Os valores são normalmente números inteiros, por isso assume que o valor máximo é 2147483647 (2.147.483.647)</value>
+  </data>
+  <data name="createBackupButton.Text" xml:space="preserve">
+    <value>Criar backup</value>
+  </data>
+  <data name="groupBox19.Text" xml:space="preserve">
+    <value>Saudade</value>
+  </data>
+  <data name="groupBox52.Text" xml:space="preserve">
+    <value>Xadrez</value>
+  </data>
+  <data name="WeekDaysSaturday" xml:space="preserve">
+    <value>Sábado</value>
+  </data>
+  <data name="groupBox59.Text" xml:space="preserve">
+    <value>Desperdício de esperma</value>
+  </data>
+  <data name="groupBox22.Text" xml:space="preserve">
+    <value>Gozada na cona</value>
+  </data>
+  <data name="groupBox24.Text" xml:space="preserve">
+    <value>Gozo no estômago</value>
+  </data>
+  <data name="groupBox23.Text" xml:space="preserve">
+    <value>Gozada no Cu</value>
+  </data>
+  <data name="groupBox42.Text" xml:space="preserve">
+    <value>Crua</value>
+  </data>
+  <data name="groupBox35.Text" xml:space="preserve">
+    <value>Crua</value>
+  </data>
+  <data name="groupBox31.Text" xml:space="preserve">
+    <value>Cru</value>
+  </data>
+  <data name="exitToolStripMenuItem.Text" xml:space="preserve">
+    <value>Saída</value>
+  </data>
+  <data name="groupBox79.Text" xml:space="preserve">
+    <value>Ponto PriestBot(4,5)</value>
+  </data>
+  <data name="groupBox78.Text" xml:space="preserve">
+    <value>Pontos de freira(4,5)</value>
+  </data>
+  <data name="GitResponseNewVersionAvailableText1" xml:space="preserve">
+    <value>Nova versão encontrada!
+
+A sua versão: </value>
+  </data>
+  <data name="groupBox6.Text" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="checkForUpdatesToolStripMenuItem.Text" xml:space="preserve">
+    <value>Verificar atualizações</value>
+  </data>
+  <data name="WeekDaysMonday" xml:space="preserve">
+    <value>Segunda-feira</value>
+  </data>
+  <data name="groupBox58.Text" xml:space="preserve">
+    <value>O ML chegou à boca</value>
+  </data>
+  <data name="WeekDaysWednesday" xml:space="preserve">
+    <value>Quarta-feira</value>
+  </data>
+  <data name="groupBox46.Text" xml:space="preserve">
+    <value>Alugar em</value>
+  </data>
+  <data name="openFileDialogFilter" xml:space="preserve">
+    <value>Ficheiros MDRG (*.mdrg)|*.mdrg</value>
+  </data>
+  <data name="groupBox9.Text" xml:space="preserve">
+    <value>Máx. Gozar</value>
+  </data>
+  <data name="groupBox67.Text" xml:space="preserve">
+    <value>Última conversa do bot</value>
+  </data>
+  <data name="groupBox76.Text" xml:space="preserve">
+    <value>Último equipamento em</value>
+  </data>
+  <data name="groupBox70.Text" xml:space="preserve">
+    <value>Última visita à igreja</value>
+  </data>
+  <data name="groupBox66.Text" xml:space="preserve">
+    <value>Último toque na cabeça em</value>
+  </data>
+  <data name="groupBox68.Text" xml:space="preserve">
+    <value>Última interação</value>
+  </data>
+  <data name="groupBox65.Text" xml:space="preserve">
+    <value>Informações sobre LastHunger</value>
+  </data>
+  <data name="groupBox64.Text" xml:space="preserve">
+    <value>Última informação mental</value>
+  </data>
+  <data name="openReadmeToolStripMenuItem.Text" xml:space="preserve">
+    <value>Abrir Leia-me</value>
+  </data>
+  <data name="lightswitchCheckbox.Text" xml:space="preserve">
+    <value>Interruptor de luz</value>
+  </data>
+  <data name="groupBox77.Text" xml:space="preserve">
+    <value>Último sexo em</value>
+  </data>
+  <data name="guideButton.Text" xml:space="preserve">
+    <value>Guia</value>
+  </data>
+  <data name="GuideAndInstructionsCaption" xml:space="preserve">
+    <value>Guia</value>
+  </data>
+  <data name="groupBox20.Text" xml:space="preserve">
+    <value>Humor</value>
+  </data>
+  <data name="groupBox33.Text" xml:space="preserve">
+    <value>Fluxo mais longo</value>
+  </data>
+  <data name="debugTextBox.Text" xml:space="preserve">
+    <value>Carregar um ficheiro guardado. O conteúdo do ficheiro guardado será exibido aqui.</value>
+  </data>
+  <data name="infoSaveBox.Text" xml:space="preserve">
+    <value>Carregar um ficheiro</value>
+  </data>
+  <data name="gameVersionBox.Text" xml:space="preserve">
+    <value>Carregar um ficheiro</value>
+  </data>
+  <data name="GitResponseInvalidVersionFormatText" xml:space="preserve">
+    <value>Não foi possível verificar a atualização:
+
+
+Formato de versão inválido.</value>
+  </data>
+  <data name="GitResponseCouldNotCheckForUpdateText" xml:space="preserve">
+    <value>Não foi possível verificar a atualização!
+
+Erro:
+
+</value>
+  </data>
+  <data name="groupBox63.Text" xml:space="preserve">
+    <value>Horários para a Igreja</value>
+  </data>
+  <data name="groupBox4.Text" xml:space="preserve">
+    <value>Conquistas da Igreja</value>
+  </data>
+  <data name="GitResponseNewestVersionCaption" xml:space="preserve">
+    <value>Não foi encontrada nenhuma versão nova!</value>
+  </data>
+  <data name="BackupNoFileSelectedText" xml:space="preserve">
+    <value>Nenhum ficheiro selecionado. Selecione um ficheiro para guardar antes de criar uma cópia de segurança.</value>
+  </data>
+  <data name="saveSlotBoxGen.Text" xml:space="preserve">
+    <value>Nenhum ficheiro</value>
+  </data>
+  <data name="saveSlotBoxBot.Text" xml:space="preserve">
+    <value>Nenhum ficheiro</value>
+  </data>
+  <data name="saveSlotBox.Text" xml:space="preserve">
+    <value>Nenhum ficheiro</value>
+  </data>
+  <data name="groupBox8.Text" xml:space="preserve">
+    <value>Fichas de casino</value>
+  </data>
+  <data name="groupBox21.Text" xml:space="preserve">
+    <value>Inteligência</value>
+  </data>
+  <data name="EditInfoButtonCaption" xml:space="preserve">
+    <value>Aviso!</value>
+  </data>
+  <data name="tabPage1.Text" xml:space="preserve">
+    <value>Informações</value>
+  </data>
+  <data name="groupBox36.Text" xml:space="preserve">
+    <value>Entrou no Vag</value>
+  </data>
+  <data name="groupBox38.Text" xml:space="preserve">
+    <value>Entrou na boca</value>
+  </data>
+  <data name="groupBox37.Text" xml:space="preserve">
+    <value>Entrou no rabo</value>
+  </data>
+  <data name="SavedataLoadingUnknownError" xml:space="preserve">
+    <value>O programa deparou-se com um erro desconhecido. Entre em contacto comigo no Discord ou abra um problema.
+
+Erro:
+
+</value>
+  </data>
+  <data name="saveEditConsentBox.Text" xml:space="preserve">
+    <value>Reconheço e compreendo que o uso deste recurso pode resultar na quebra ou comprometimento
+os meus jogos guardados e assumo total responsabilidade por qualquer potencial perda de progresso ou de dados.</value>
+  </data>
+  <data name="helpToolStripMenuItem.Text" xml:space="preserve">
+    <value>Ajuda</value>
+  </data>
+  <data name="label6.Text" xml:space="preserve">
+    <value>Lembre-se de a manter segura (e satisfeita)</value>
+  </data>
+  <data name="quickLinkToGitHubToolStripMenuItem.Text" xml:space="preserve">
+    <value>Link rápido para o GitHub</value>
+  </data>
+  <data name="groupBox57.Text" xml:space="preserve">
+    <value>Vezes Ganhas</value>
+  </data>
+  <data name="groupBox55.Text" xml:space="preserve">
+    <value>Vezes Ganhas</value>
+  </data>
+  <data name="groupBox50.Text" xml:space="preserve">
+    <value>Vezes Ganhas</value>
+  </data>
+  <data name="groupBox12.Text" xml:space="preserve">
+    <value>Saúde</value>
+  </data>
+  <data name="groupBox29.Text" xml:space="preserve">
+    <value>Tempo total de transmissão</value>
+  </data>
+  <data name="groupBox7.Text" xml:space="preserve">
+    <value>Dinheiro</value>
+  </data>
+  <data name="groupBox13.Text" xml:space="preserve">
+    <value>Saúde mental</value>
+  </data>
+  <data name="WeekDaysFriday" xml:space="preserve">
+    <value>Sexta-feira</value>
+  </data>
+  <data name="groupBox41.Text" xml:space="preserve">
+    <value>Formatado(2)</value>
+  </data>
+  <data name="groupBox34.Text" xml:space="preserve">
+    <value>Formatado(2)</value>
+  </data>
+  <data name="groupBox30.Text" xml:space="preserve">
+    <value>Formatado(2)</value>
+  </data>
+  <data name="groupBox27.Text" xml:space="preserve">
+    <value>Seguidores</value>
+  </data>
+  <data name="GenericErrorCaption" xml:space="preserve">
+    <value>Erro!</value>
+  </data>
+  <data name="reportABugToolStripMenuItem.Text" xml:space="preserve">
+    <value>Reportar um erro</value>
+  </data>
+  <data name="groupBox72.Text" xml:space="preserve">
+    <value>Créditos extras</value>
+  </data>
+  <data name="tabPage5.Text" xml:space="preserve">
+    <value>Conquistas</value>
+  </data>
+  <data name="GenericSuccessCaption" xml:space="preserve">
+    <value>Sucesso!</value>
+  </data>
+  <data name="SavedataLoadingOverflowErrorText" xml:space="preserve">
+    <value>Uma das entradas do teu ficheiro de gravação causou um estouro de número inteiro! Corrige isso antes de tentares carregar o ficheiro no programa.
+
+Se o teu save for completamente vanilla e não tiver sido editado anteriormente, abre uma Issue ou envia-me uma mensagem no Discord do MDRG. Caso contrário, já sabes o que fizeste e não te vou dar apoio por estragares o teu próprio save.</value>
+  </data>
+  <data name="GitResponseNewestVersionText" xml:space="preserve">
+    <value>Já está a utilizar a versão mais recente.</value>
+  </data>
+  <data name="WeekDaysThursday" xml:space="preserve">
+    <value>Quinta-feira</value>
+  </data>
+  <data name="WeekDaysTuesday" xml:space="preserve">
+    <value>Terça-feira</value>
+  </data>
+  <data name="groupBox10.Text" xml:space="preserve">
+    <value>Cum atual</value>
+  </data>
+  <data name="groupBox11.Text" xml:space="preserve">
+    <value>Resistência atual</value>
+  </data>
+  <data name="HttpRequestExceptionMessageText" xml:space="preserve">
+    <value>O programa deparou-se com o seguinte erro:
+
+</value>
+  </data>
+  <data name="tabPage3.Text" xml:space="preserve">
+    <value>Depurar</value>
+  </data>
+  <data name="groupBox62.Text" xml:space="preserve">
+    <value>Fim do Aperto Mortal(1)</value>
+  </data>
+  <data name="loadToolStripMenuItem.Text" xml:space="preserve">
+    <value>Carregar ficheiro...</value>
+  </data>
+  <data name="SavedataSavingSuccessText" xml:space="preserve">
+    <value>Ficheiro guardado com sucesso!</value>
+  </data>
+  <data name="RadioButtonFileText" xml:space="preserve">
+    <value>Ficheiro {0}</value>
+  </data>
+  <data name="fileToolStripMenuItem.Text" xml:space="preserve">
+    <value>Ficheiro</value>
+  </data>
+  <data name="extraCreditsButton.Text" xml:space="preserve">
+    <value>Agradecimentos
+MDRG Discord - Ajuda de código
+italy2003 / PixivID: 66835722 - Arte
+bgrmystr2 - Teste Linux
+Autor: Strawberry Mk.VI Strawberry Mk.VI
+Tradutor: Xiaoye
+O autor e o tradutor são do servidor Discord.
+Se existirem erros de tradução ou não traduzidos,
+Por favor, reporte erros num destes dois locais ou em ambos para executar o relatório de erros.
+Esta publicação é para erros de tradução ou não traduzida. Link para este post:
+https://github.com/Wehrmachtserdbeere/MDRG-Analyzer/discussions/11
+discord MDRG-Analyzer Link
+https://discord.com/channels/813853552400138261/1325878602205626420
+Link da página inicial da discussão:
+https://github.com/Wehrmachtserdbeere/MDRG-Analyzer/discussions
+Este é o endereço do post no servidor Discord:
+https://discord.com/channels/813853552400138261/1325878602205626420
+Os links para download e código-fonte desta aplicação são os seguintes:
+Link para download do código fonte:
+https://github.com/Wehrmachtserdbeere/MDRG-Analyzer
+Para descarregar esta aplicação, vá para o canto inferior esquerdo da página inicial do código-fonte. Existe uma dinâmica chamada Releases, que é o link para download desta aplicação.
+O código-fonte é adequado apenas para programadores. Criadores de programas e editores de aprendizagem.
+Está a usar este programa, obrigado</value>
+  </data>
+  <data name="groupBox15.Text" xml:space="preserve">
+    <value>Valores do bot</value>
+  </data>
+  <data name="tabPage6.Text" xml:space="preserve">
+    <value>Informações do bot</value>
+  </data>
+  <data name="groupBox16.Text" xml:space="preserve">
+    <value>Nome do bot</value>
+  </data>
+  <data name="visitedWebsiteGroupBox.Text" xml:space="preserve">
+    <value>Sites visitados</value>
+  </data>
+  <data name="SavedataSavingErrorText" xml:space="preserve">
+    <value>Ocorreu um erro ao guardar o seu ficheiro!
+
+Erro:
+
+</value>
+  </data>
+  <data name="SavedataLoadingErrorText" xml:space="preserve">
+    <value>Algo correu mal ao carregar a tua gravação. Volta a exportar o teu ficheiro guardado e tenta novamente.
+
+Se mesmo assim não funcionar, cola o teu ficheiro guardado num “JSON Beautifier” e verifica se existem dados dentro de “savedata”. Se não houver, seu arquivo salvo pode estar corrompido.
+
+Se houver dados e o programa não funcionar, entre em contato comigo no servidor do Discord do MDRG (https://discord.com/invite/SwpQUFWreW) ou abra uma Issue no GitHub (https://github.com/Wehrmachtserdbeere/MDRG-Analyzer).
+
+Tens de recarregar o ficheiro através de “Ficheiro” -&gt; “Carregar ficheiro” quando tiveres reexportado o teu ficheiro.</value>
+  </data>
+  <data name="editInfoButton.Text" xml:space="preserve">
+    <value>Guardar Editar Informações</value>
+  </data>
+  <data name="groupBox39.Text" xml:space="preserve">
+    <value>Veio para fora</value>
+  </data>
+  <data name="groupBox1.Text" xml:space="preserve">
+    <value>Versão do aplicativo</value>
+  </data>
+  <data name="groupBox48.Text" xml:space="preserve">
+    <value>Solteirona</value>
+  </data>
+  <data name="GitResponseNewVersionAvailableCaption" xml:space="preserve">
+    <value>Atualização encontrada!</value>
+  </data>
+  <data name="groupBox28.Text" xml:space="preserve">
+    <value>Subscritores</value>
+  </data>
+  <data name="label5.Text" xml:space="preserve">
+    <value>(1)Hora do jogo</value>
+  </data>
+  <data name="label1.Text" xml:space="preserve">
+    <value>(1) Não pode ser alterado, o aluguer é sempre à segunda-feira
+(2) Convertido para legibilidade, não é um valor real
+(3) Não será dado apoio se alterado
+(4) De alguma forma relacionado com a Linha de Busca da Igreja</value>
+  </data>
+  <data name="label7.Text" xml:space="preserve">
+    <value>(1)Hora do jogo</value>
+  </data>
+  <data name="label4.Text" xml:space="preserve">
+    <value>(1)Hora do jogo</value>
+  </data>
+  <data name="groupBox60.Text" xml:space="preserve">
+    <value>Pesquisa(4)</value>
+  </data>
+  <data name="richTextBox3.Text" xml:space="preserve">
+    <value>"Não sei" final</value>
+  </data>
+  <data name="richTextBox4.Text" xml:space="preserve">
+    <value>"O final alheio"</value>
+  </data>
+  <data name="richTextBox5.Text" xml:space="preserve">
+    <value>"O pior final"</value>
+  </data>
+  <data name="richTextBox6.Text" xml:space="preserve">
+    <value>"O final não é suficientemente bom"</value>
+  </data>
+  <data name="richTextBox12.Text" xml:space="preserve">
+    <value>"O bom final"</value>
+  </data>
+  <data name="GitResponseNewVersionAvailableText2" xml:space="preserve">
+    <value>
+Versão mais recente: </value>
+  </data>
+  <data name="GitResponseNewVersionAvailableText3" xml:space="preserve">
+    <value>
+Pretende abrir o GitHub para obter a versão mais recente?</value>
+  </data>
+  <data name="languageToolStripMenuItem" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="label6NormalText" xml:space="preserve">
+    <value>Lembre-se de a manter segura (e satisfeita)</value>
+  </data>
+  <data name="HttpRequestUnknownErrorMessageText" xml:space="preserve">
+    <value>Ocorreu um erro desconhecido durante a verificação automática de uma atualização:
+
+Erro:
+</value>
+  </data>
+  <data name="SavedataLoadingNoSavedataErrorText" xml:space="preserve">
+    <value>O ficheiro que tentaste carregar não contém quaisquer dados de jogos guardados. Isto significa que o ficheiro guardado que estás a tentar abrir está vazio ou não foi exportado corretamente. Eis o que tens de fazer para resolver isto:
+
+Primeiro, verifique se você exportou o jogo salvo corretamente antes de tentar carregá-lo. Se não tiveres a certeza, certifica-te de que seguiste todos os passos corretos para exportar o ficheiro guardado. Isso é importante porque, se o arquivo salvo não tiver sido exportado corretamente, ele não funcionará quando você tentar carregá-lo.
+
+Se tiveres a certeza de que exportaste o ficheiro guardado e continuares a ver esta mensagem, pode haver um problema com a estrutura dos dados no ficheiro. Para verificar isso, deve procurar online algo chamado “JSON Beautifier”. Esta ferramenta irá ajudá-lo a visualizar o conteúdo do seu ficheiro guardado num formato mais legível. Depois de fazeres isso, procura a secção “savedata” dentro do ficheiro. Se esta secção estiver completamente vazia, isso significa que os dados não foram guardados corretamente e que é necessário voltar atrás, reexportar o ficheiro guardado e tentar novamente.
+
+Se a secção “savedata” não estiver vazia e continuar a não funcionar, não hesite em pedir ajuda. Você pode abrir um problema no GitHub, onde eu posso ajudá-lo mais, ou pode entrar em contato comigo diretamente no servidor do Discord do MDRG. No servidor Discord, você encontrará um tópico intitulado “MDRG Analyzer” localizado no fórum Mods mais recente. Por favor, me informe os detalhes do seu problema lá, e eu vou ajudá-lo a solucionar o problema.</value>
+  </data>
+  <data name="richTextBox1.Text" xml:space="preserve">
+    <value>Esta ferramenta foi feita para o jogo "!Ω Factorial Omega: My Dystopian Robot Girlfriend".
+
+AVISO - Spoilers! Esta ferramenta incluirá spoilers pelo facto de listar muita informação. Por favor, esteja avisado!
+
+Para começar a utilizá-lo, selecione "Ficheiro" -&gt; "Abrir ficheiro" e abra o seu ficheiro guardado. Em seguida, selecione o slot que pretende verificar. Isto não inclui salvamentos automáticos.
+
+Antes da versão 0.90, os seus ficheiros guardados eram guardados no seguinte diretório:
+[ C:\Utilizadores\&lt;O TEU NOME DE UTILIZADOR&gt;\AppData\LocalLow\IncontinentCell\A minha namorada robô distópica\Saves]
+Na versão 0.90 e seguintes, o ficheiro guardado exportado estará no local onde o guardou.
+
+Direitos de autor © 2023-2025 Strawberry Software. Todos os direitos reservados.
+"MDRG Analyser" é uma criação independente da Strawberry Software e não é afiliado nem endossado pela Incontinent Cell. O conteúdo do jogo e a propriedade intelectual relacionada são propriedade exclusiva da Incontinent Cell.</value>
+  </data>
+  <data name="websitesCheckBoxes.Items2" xml:space="preserve">
+    <value>bang.ic/email</value>
+  </data>
+  <data name="websitesCheckBoxes.Items8" xml:space="preserve">
+    <value>cocktracts.ic/available</value>
+  </data>
+  <data name="websitesCheckBoxes.Items9" xml:space="preserve">
+    <value>cocktracts.ic/contract</value>
+  </data>
+  <data name="websitesCheckBoxes.Items10" xml:space="preserve">
+    <value>cocktracts.ic/help</value>
+  </data>
+  <data name="websitesCheckBoxes.Items11" xml:space="preserve">
+    <value>cocktracts.ic/partner</value>
+  </data>
+  <data name="websitesCheckBoxes.Items12" xml:space="preserve">
+    <value>cocktracts.ic/partners</value>
+  </data>
+  <data name="websitesCheckBoxes.Items13" xml:space="preserve">
+    <value>cocktwitch.ic</value>
+  </data>
+  <data name="websitesCheckBoxes.Items14" xml:space="preserve">
+    <value>cocktwitch.ic/leaderboard</value>
+  </data>
+  <data name="websitesCheckBoxes.Items15" xml:space="preserve">
+    <value>cocktwitch.ic/stats</value>
+  </data>
+  <data name="checkedListBox1.Items" xml:space="preserve">
+    <value>church-endSpotkanie2B</value>
+  </data>
+  <data name="checkedListBox1.Items1" xml:space="preserve">
+    <value>church-endTheWorstEnd</value>
+  </data>
+  <data name="checkedListBox1.Items2" xml:space="preserve">
+    <value>church-endIdontknow</value>
+  </data>
+  <data name="checkedListBox1.Items3" xml:space="preserve">
+    <value>church-endJustGoThereGood</value>
+  </data>
+  <data name="checkedListBox1.Items4" xml:space="preserve">
+    <value>church-endJustGoThereBad</value>
+  </data>
+  <data name="richTextBox7.Text" xml:space="preserve">
+    <value>ending-ballsexploded --- "Muito sumo..."
+ending-goodEnd1 --- "Vendendo o seu bot"
+ending-badEnd1 --- "Rescisão de arrendamento"
+final-mauFim2 --- "Falha..."
+final-mauFim3 --- "Covarde..."
+ending-badEnd4.1 --- "Rescisão de arrendamento v2: vagabundo"
+final-mauFim4.2 --- "Rescisão de localização v2: assassinato"
+final-saúdeFim --- "Fome"
+final-fedEnd --- "Fui apanhado..."
+final-esquizoFim --- "Eu não sou louco..."
+final-genéricoSchizoEnd --- "Wall-kun"
+final-KilledByADirtyCop1 --- "Nunca confies nos polícias..."
+final-KilledByADirtyCop2 --- "Nunca mais confies nos polícias... OUTRA VEZ"
+final-theyKnowOblivious --- "Eles sabem... (alheios)"
+final-elesSabem --- "Eles sabem..."
+bigdaddyhurtSecretEpilogue --- Não é um final propriamente dito, mas faz parte de "Eles sabem...". - Conheci o bigdaddyhurt mas não continuei a sua história
+guardarEditado --- Utilizei o site iamacheater.</value>
+  </data>
+  <data name="checkedListBox2.Items" xml:space="preserve">
+    <value>ending-ballsexploded</value>
+  </data>
+  <data name="checkedListBox2.Items1" xml:space="preserve">
+    <value>ending-goodEnd1</value>
+  </data>
+  <data name="checkedListBox2.Items2" xml:space="preserve">
+    <value>ending-badEnd1</value>
+  </data>
+  <data name="checkedListBox2.Items3" xml:space="preserve">
+    <value>ending-badEnd2</value>
+  </data>
+  <data name="checkedListBox2.Items4" xml:space="preserve">
+    <value>ending-badEnd3</value>
+  </data>
+  <data name="checkedListBox2.Items5" xml:space="preserve">
+    <value>ending-badEnd4.1</value>
+  </data>
+  <data name="checkedListBox2.Items6" xml:space="preserve">
+    <value>ending-badEnd4.2</value>
+  </data>
+  <data name="checkedListBox2.Items7" xml:space="preserve">
+    <value>ending-healthEnd</value>
+  </data>
+  <data name="checkedListBox2.Items8" xml:space="preserve">
+    <value>ending-fedEnd</value>
+  </data>
+  <data name="checkedListBox2.Items9" xml:space="preserve">
+    <value>ending-schizoEnd</value>
+  </data>
+  <data name="checkedListBox2.Items10" xml:space="preserve">
+    <value>ending-genericSchizoEnd</value>
+  </data>
+  <data name="checkedListBox2.Items11" xml:space="preserve">
+    <value>ending-KilledByADirtyCop1</value>
+  </data>
+  <data name="checkedListBox2.Items12" xml:space="preserve">
+    <value>ending-KilledByADirtyCop2</value>
+  </data>
+  <data name="checkedListBox2.Items13" xml:space="preserve">
+    <value>ending-theyKnowOblivious</value>
+  </data>
+  <data name="checkedListBox2.Items14" xml:space="preserve">
+    <value>ending-theyKnow</value>
+  </data>
+  <data name="checkedListBox2.Items15" xml:space="preserve">
+    <value>bigdaddyhurtSecretEpilogue</value>
+  </data>
+  <data name="checkedListBox2.Items16" xml:space="preserve">
+    <value>saveEdited</value>
+  </data>
+  <data name="richTextBox2.Text" xml:space="preserve">
+    <value>AVISO! Este recurso está em teste e o seu ficheiro guardado provavelmente estará corrompido! Mantenha um backup!
+As opções serão desbloqueadas quando concordar que leu este texto e reconhecer que qualquer perda de dados será culpa sua, será apenas sua e que esta funcionalidade provavelmente corromperá o salvamento selecionado, se não todos os salvamentos.</value>
+  </data>
+  <data name="commandsGroupBox.Text" xml:space="preserve">
+    <value>Comandos</value>
+  </data>
+  <data name="tabPage9.Text" xml:space="preserve">
+    <value>Comandos</value>
+  </data>
+  <data name="españolToolStripMenuItem.Text" xml:space="preserve">
+    <value>Español (MT) | Espanhola</value>
+  </data>
+  <data name="languageToolStripMenuItem.Text" xml:space="preserve">
+    <value>Idioma | Language</value>
+  </data>
+  <data name="donateToolStripMenuItem.Text" xml:space="preserve">
+    <value>Doar</value>
+  </data>
+  <data name="$this.Text" xml:space="preserve">
+    <value>A minha namorada robô distópica Guardar Analisador</value>
+  </data>
+  <data name="commandsTextBox.Text" xml:space="preserve">
+    <value>"C:\system\debug\reports\report_1.txt" --- Relatório do Sistema 1 Ataque de vírus, DT?
+"C:\system\debug\reports\report_2.txt" --- Relatório do Sistema 2 - Se 3, deve ser 2 e 1
+"C:\system\debug\reports\report_3.txt" --- Relatório do Sistema 3 - Encontrado após o prólogo, cena da consola.
+"F:\files\research\journal\1574_12_12.txt" --- Texto do diário de Derry Tavis
+"F:\Jun\system\safety\Asimov3. xftt" --- Acesso negado
+F:\ficheiros\pesquisa\diário\1578_12_16.txt
+F:\ficheiros\pesquisa\diário\1580_12_18.txt
+
+Reproduza um determinado vídeo utilizando um caminho de ficheiro (por exemplo, [PlayVideo "C:\Videos\Meruccubus. mp4" ] )
+
+Prompt "VV" (adicionar "vv" antes do comando)
+
+lust
+sympathy
+mood
+isNaked
+cumInsideAnalMl
+cumInsideVaginaMl
+cumInsideStomachMl
+masterCumExtractedMl
+timeSinceLastHeadpat
+timeSinceLastSex
+timeSinceLastTalkWithMaster
+Horniness
+MasterName
+SelfName
+timesCameMouth
+timeCameInsideVagina
+timeCameInsideAnal</value>
+  </data>
+  <data name="MachineLanguageNoticeText" xml:space="preserve">
+    <value>Warning: The selected translation was machine translated.
+
+If you wish to help improve the translation, please contact Strawberry (@strawberrymk.vi) on the MDRG Discord Server, or open a GitHub Issue at https://github.com/Wehrmachtserdbeere/MDRG-Analyzer.
+
+When submitting fixes, please state the language and attach the corrected localization files:
+&lt;Form1.language.resx&gt; and &lt;Strings.language.resx&gt;.
+
+
+Aviso: A tradução selecionada foi feita por uma máquina.
+
+Se quiser ajudar a melhorar a tradução, entre em contato com Strawberry (@strawberrymk.vi) no servidor Discord do MDRG, ou abra um Issue no GitHub em &lt;https://github.com/Wehrmachtserdbeere/MDRG-Analyzer&gt;.
+
+Ao enviar correções, informe o idioma e anexe os arquivos de localização corrigidos:  
+&lt;Form1.language.resx&gt; e &lt;Strings.language.resx&gt;.</value>
+  </data>
+  <data name="MachineLanguageNoticeCaption" xml:space="preserve">
+    <value>Aviso de Tradução!</value>
+  </data>
+  <data name="SavedataLoadingNullErrorText" xml:space="preserve">
+    <value>Seu arquivo de salvamento é "null". Por favor, reexporte seu arquivo de salvamento e tente novamente. Certifique-se de carregar apenas arquivos .mdrg e apenas arquivos exportados.
+
+Se a seção "savedata" não estiver vazia e ainda assim não funcionar, não hesite em pedir ajuda. Você pode abrir um issue no GitHub onde poderei ajudar, ou pode me contatar diretamente no servidor Discord do MDRG. No servidor Discord, você encontrará um tópico chamado "MDRG Analyzer" no fórum de Mods mais recente. Informe os detalhes do seu problema lá, e eu ajudarei a resolver.</value>
+  </data>
+</root>

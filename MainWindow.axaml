@@ -1,0 +1,671 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MDRG_Analyzer_Multi_Platform.MainWindow"
+        Width="1072" Height="620" MinWidth="640" MinHeight="400" FontSize="12"
+        Title="My Dystopian Robot Girlfriend Save Analyzer">
+  <Window.Styles>
+    <Style Selector="TextBox">
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="Padding" Value="3,1" />
+    </Style>
+    <Style Selector="Button">
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="Padding" Value="2" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="CheckBox">
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="MinWidth" Value="0" />
+    </Style>
+    <Style Selector="ListBoxItem">
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="Padding" Value="4,0" />
+    </Style>
+    <Style Selector="TabItem">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="MinHeight" Value="28" />
+      <Setter Property="Padding" Value="8,2" />
+    </Style>
+    <Style Selector="Canvas.opaque">
+      <Setter Property="Background" Value="{DynamicResource SystemRegionBrush}" />
+    </Style>
+    <Style Selector="Border.group">
+      <Setter Property="BorderBrush" Value="Gray" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="3" />
+    </Style>
+    <Style Selector="TextBlock.groupHeader">
+      <Setter Property="Background" Value="{DynamicResource SystemRegionBrush}" />
+      <Setter Property="Padding" Value="3,0" />
+    </Style>
+  </Window.Styles>
+  <DockPanel>
+    <Menu x:Name="menuStrip1" DockPanel.Dock="Top">
+      <MenuItem x:Name="fileToolStripMenuItem" Header="File...">
+        <MenuItem x:Name="loadToolStripMenuItem" Header="Load File..." Click="LoadToolStripMenuItem_Click" />
+        <MenuItem x:Name="exitToolStripMenuItem" Header="Exit" Click="ExitToolStripMenuItem_Click" />
+      </MenuItem>
+      <MenuItem x:Name="helpToolStripMenuItem" Header="Help...">
+        <MenuItem x:Name="checkForUpdatesToolStripMenuItem" Header="Check for Updates" Click="CheckForUpdatesToolStripMenuItem_Click" />
+        <MenuItem x:Name="openReadmeToolStripMenuItem" Header="Open Readme" Click="OpenReadmeToolStripMenuItem_Click" />
+        <Separator x:Name="toolStripSeparator1" />
+        <MenuItem x:Name="reportABugToolStripMenuItem" Header="Report a Bug" Click="ReportABugToolStripMenuItem_Click" />
+        <MenuItem x:Name="suggestAFeatureToolStripMenuItem" Header="Suggest a Feature" Click="SuggestAFeatureToolStripMenuItem_Click" />
+        <MenuItem x:Name="quickLinkToGitHubToolStripMenuItem" Header="Quick Link to GitHub" Click="QuickLinkToGitHubToolStripMenuItem_Click" />
+        <MenuItem x:Name="MDRGDiscordToolStripMenuItem" Header="MDRG Discord Server" Click="MDRGDiscordToolStripMenuItem_Click" />
+        <MenuItem x:Name="StrawberrySoftwareDiscordToolStripMenuItem" Header="Strawberry Software Discord Server" Click="StrawberrySoftwareDiscordToolStripMenuItem_Click" />
+      </MenuItem>
+      <MenuItem x:Name="languageToolStripMenuItem" Header="Language...">
+        <MenuItem x:Name="traditionalChineseToolStripMenuItem" Tag="zh" Header="繁体中文 | Chinese (Trad.)" Click="ChangeLanguageMenuItem_Click" />
+        <MenuItem x:Name="deutschToolStripMenuItem" Tag="de" Header="Deutsch | German" Click="ChangeLanguageMenuItem_Click" ToggleType="CheckBox" IsChecked="False" />
+        <MenuItem x:Name="englishToolStripMenuItem" Tag="en-US" Header="English" Click="ChangeLanguageMenuItem_Click" ToggleType="CheckBox" IsChecked="True" />
+        <Separator x:Name="toolStripSeparator2" />
+        <MenuItem x:Name="españolToolStripMenuItem" Tag="es" Header="Español (MT) | Spanish" Click="ChangeLanguageMenuItem_Click" />
+        <MenuItem x:Name="japaneseToolStripMenuItem" Tag="ja" Header="日本語 (MT) | Japanese" Click="ChangeLanguageMenuItem_Click" />
+        <MenuItem x:Name="portuguesaToolStripMenuItem" Tag="pt" Header="Portuguesa (MT) | Portuguese" Click="ChangeLanguageMenuItem_Click" />
+      </MenuItem>
+      <MenuItem x:Name="themeToolStripMenuItem" Header="Theme..." />
+      <MenuItem x:Name="donateToolStripMenuItem" Header="Donate" Click="DonateToolStripMenuItem_Click" />
+    </Menu>
+    <TabControl x:Name="tabControl1" Padding="0">
+      <TabItem x:Name="tabPage1" Header="Info">
+        <ScrollViewer HorizontalScrollBarVisibility="Auto">
+          <Canvas Width="1048" Height="513">
+            <TextBox x:Name="richTextBox1" Canvas.Left="253" Canvas.Top="242" Width="789" Height="218" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" Text="This tool is made for the game &quot;!Ω Factorial Omega: My Dystopian Robot Girlfriend&quot;.&#10;&#10;WARNING - Spoilers! This tool will include spoilers by the fact that it lists a lot of information. Please be warned!&#10;&#10;To begin using it, select &quot;File&quot; -&gt; &quot;Open File&quot; and open your save file. Then select which slot you want to check. This does not include autosaves.&#10;&#10;Prior to 0.90, your save files were saved in the following directory:&#10;[ C:\Users\&lt;YOUR USERNAME&gt;\AppData\LocalLow\IncontinentCell\My Dystopian Robot Girlfriend\Saves]&#10;In version 0.90 and later, your exported save file will be in the location you saved it at.&#10;&#10;Copyright © 2023-2025 Strawberry Software. All rights reserved.&#10;&quot;MDRG Analyzer&quot; is an independent creation by Strawberry Software and is not affiliated with or endorsed by Incontinent Cell. The game content and related intellectual property are the sole property of Incontinent Cell." />
+            <Image x:Name="pictureBox1" Canvas.Left="0" Canvas.Top="290" Width="252" Height="111" Stretch="Uniform" PointerPressed="PictureBox1_Click" />
+            <Canvas x:Name="groupBox2" Canvas.Left="728" Canvas.Top="466" Width="160" Height="47" Classes="opaque">
+              <Border Canvas.Top="7" Width="160" Height="40" Classes="group" />
+              <TextBlock Canvas.Left="8" Text="Game Version" Classes="groupHeader" />
+              <TextBox x:Name="gameVersionBox" Canvas.Left="6" Canvas.Top="19" Width="148" Height="22" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" Text="Load a File" />
+            </Canvas>
+            <Canvas x:Name="groupBox1" Canvas.Left="888" Canvas.Top="466" Width="160" Height="47" Classes="opaque">
+              <Border Canvas.Top="7" Width="160" Height="40" Classes="group" />
+              <TextBlock Canvas.Left="8" Text="App Version" Classes="groupHeader" />
+              <TextBox x:Name="versionBox" Canvas.Left="6" Canvas.Top="19" Width="148" Height="22" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+            </Canvas>
+            <Canvas x:Name="saveFilesChoosingBox" Canvas.Left="4" Canvas.Top="7" Width="1038" Height="229" Classes="opaque">
+              <Border Canvas.Top="7" Width="1038" Height="222" Classes="group" />
+              <TextBlock Canvas.Left="8" Text="Save Files" Classes="groupHeader" />
+              <WrapPanel x:Name="flowLayoutPanel1" Canvas.Left="7" Canvas.Top="20" Width="1025" Height="203" />
+            </Canvas>
+            <Canvas x:Name="groupBox43" Canvas.Left="160" Canvas.Top="466" Width="315" Height="47" Classes="opaque">
+              <Border Canvas.Top="7" Width="315" Height="40" Classes="group" />
+              <TextBlock Canvas.Left="8" Text="Save Slot" Classes="groupHeader" />
+              <TextBox x:Name="infoSaveBox" Canvas.Left="6" Canvas.Top="19" Width="148" Height="22" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" Text="Load a File" />
+              <Button x:Name="editInfoButton" Canvas.Left="161" Canvas.Top="19" Width="148" Height="22" Content="Save Edit Info" Click="EditInfoButton_Click" />
+            </Canvas>
+            <Canvas x:Name="groupBox72" Canvas.Left="0" Canvas.Top="466" Width="160" Height="47" Classes="opaque">
+              <Border Canvas.Top="7" Width="160" Height="40" Classes="group" />
+              <TextBlock Canvas.Left="8" Text="Extra Credits" Classes="groupHeader" />
+              <Button x:Name="extraCreditsButton" Canvas.Left="6" Canvas.Top="18" Width="148" Height="21" Content="Credits" Click="ExtraCreditsButton_Click" />
+            </Canvas>
+          </Canvas>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem x:Name="tabPage2" Header="Player Info">
+        <ScrollViewer HorizontalScrollBarVisibility="Auto">
+          <Canvas Width="1048" Height="513">
+            <Canvas x:Name="groupBox3" Canvas.Left="3" Canvas.Top="3" Width="1042" Height="507" Classes="opaque">
+              <Border Canvas.Top="7" Width="1042" Height="500" Classes="group" />
+              <TextBlock Canvas.Left="8" Text="Player Values" Classes="groupHeader" />
+              <Canvas x:Name="groupBox6" Canvas.Left="6" Canvas.Top="19" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Name" Classes="groupHeader" />
+                <TextBox x:Name="playerNameBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox7" Canvas.Left="199" Canvas.Top="19" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Money" Classes="groupHeader" />
+                <TextBox x:Name="moneyTextBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox8" Canvas.Left="392" Canvas.Top="19" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Casino Tokens" Classes="groupHeader" />
+                <TextBox x:Name="casinoTokenBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox9" Canvas.Left="585" Canvas.Top="19" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Max. Cum" Classes="groupHeader" />
+                <TextBox x:Name="maxCumBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox10" Canvas.Left="585" Canvas.Top="69" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Current Cum" Classes="groupHeader" />
+                <TextBox x:Name="currentCumBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox11" Canvas.Left="392" Canvas.Top="69" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Current Stamina" Classes="groupHeader" />
+                <TextBox x:Name="currentStaminaBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox12" Canvas.Left="199" Canvas.Top="69" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Health" Classes="groupHeader" />
+                <TextBox x:Name="playerHealthBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox13" Canvas.Left="6" Canvas.Top="69" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Mental Health" Classes="groupHeader" />
+                <TextBox x:Name="mentalHealthBox" Canvas.Left="7" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox45" Canvas.Left="920" Canvas.Top="454" Width="113" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="113" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Save Slot" Classes="groupHeader" />
+                <TextBox x:Name="saveSlotBoxGen" Canvas.Left="6" Canvas.Top="19" Width="101" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" Text="No File" />
+              </Canvas>
+              <Canvas x:Name="groupBox59" Canvas.Left="6" Canvas.Top="119" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Cum Wasted" Classes="groupHeader" />
+                <TextBox x:Name="mlCumWastedBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox61" Canvas.Left="199" Canvas.Top="119" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Vinegara End(1)" Classes="groupHeader" />
+                <TextBox x:Name="vinegaraEndBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox62" Canvas.Left="392" Canvas.Top="119" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Deathgrip End(1)" Classes="groupHeader" />
+                <TextBox x:Name="deathGripEffectEndBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox63" Canvas.Left="585" Canvas.Top="119" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Times to Church" Classes="groupHeader" />
+                <TextBox x:Name="churchAmountBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox64" Canvas.Left="6" Canvas.Top="169" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Last Mental Info(1)" Classes="groupHeader" />
+                <TextBox x:Name="lastMentalHealthInfoAtBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox65" Canvas.Left="199" Canvas.Top="169" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="LastHunger Info(1)" Classes="groupHeader" />
+                <TextBox x:Name="lastHungerInfoAtBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox66" Canvas.Left="392" Canvas.Top="169" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Last Headpat at(1)" Classes="groupHeader" />
+                <TextBox x:Name="lastHeadpatedAtBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox67" Canvas.Left="585" Canvas.Top="169" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Last Bot Talk(1)" Classes="groupHeader" />
+                <TextBox x:Name="lastBotStartedTalkAtBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox68" Canvas.Left="6" Canvas.Top="219" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Last Interact.(1)" Classes="groupHeader" />
+                <TextBox x:Name="lastInteractAtBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox69" Canvas.Left="199" Canvas.Top="219" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Last woke up at(1)" Classes="groupHeader" />
+                <TextBox x:Name="lastWokeUpAtBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox70" Canvas.Left="392" Canvas.Top="219" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Last church visit(1)" Classes="groupHeader" />
+                <TextBox x:Name="lastWentToChurchAtBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox71" Canvas.Left="585" Canvas.Top="219" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Last worked at(1)" Classes="groupHeader" />
+                <TextBox x:Name="lastWorkedAtDayBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <TextBlock x:Name="label4" Canvas.Left="8" Canvas.Top="488" Text="(1) Uses Game Time" TextWrapping="Wrap" />
+              <Canvas x:Name="groupBox83" Canvas.Left="6" Canvas.Top="269" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Satiation" Classes="groupHeader" />
+                <TextBox x:Name="satiationTextBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+            </Canvas>
+          </Canvas>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem x:Name="tabPage6" Header="Bot Info">
+        <ScrollViewer HorizontalScrollBarVisibility="Auto">
+          <Canvas Width="1048" Height="513">
+            <Canvas x:Name="groupBox15" Canvas.Left="3" Canvas.Top="3" Width="1042" Height="507" Classes="opaque">
+              <Border Canvas.Top="7" Width="1042" Height="500" Classes="group" />
+              <TextBlock Canvas.Left="8" Text="Bot Values" Classes="groupHeader" />
+              <Canvas x:Name="groupBox16" Canvas.Left="6" Canvas.Top="19" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Bot Name" Classes="groupHeader" />
+                <TextBox x:Name="botNameBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox17" Canvas.Left="199" Canvas.Top="19" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Lust" Classes="groupHeader" />
+                <TextBox x:Name="botLustBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox18" Canvas.Left="392" Canvas.Top="19" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Sympathy" Classes="groupHeader" />
+                <TextBox x:Name="botSympathyBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox19" Canvas.Left="585" Canvas.Top="19" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Longing" Classes="groupHeader" />
+                <TextBox x:Name="botLongingBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox20" Canvas.Left="6" Canvas.Top="69" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Mood" Classes="groupHeader" />
+                <TextBox x:Name="botMoodBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox21" Canvas.Left="199" Canvas.Top="69" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Intelligence" Classes="groupHeader" />
+                <TextBox x:Name="botIntBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox22" Canvas.Left="6" Canvas.Top="119" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Cum in Pussy" Classes="groupHeader" />
+                <TextBox x:Name="cumInPussy" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox23" Canvas.Left="199" Canvas.Top="119" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Cum in Ass" Classes="groupHeader" />
+                <TextBox x:Name="cumInAss" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox24" Canvas.Left="392" Canvas.Top="119" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Cum in Stomach" Classes="groupHeader" />
+                <TextBox x:Name="cumInStomach" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox36" Canvas.Left="6" Canvas.Top="169" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Came inside Vag" Classes="groupHeader" />
+                <TextBox x:Name="timesCumInsideVag" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox37" Canvas.Left="199" Canvas.Top="169" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Came inside Ass" Classes="groupHeader" />
+                <TextBox x:Name="timesCumInsideAss" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox38" Canvas.Left="392" Canvas.Top="169" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Came inside Mouth" Classes="groupHeader" />
+                <TextBox x:Name="timesCumInsideOral" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox39" Canvas.Left="585" Canvas.Top="169" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Came outside" Classes="groupHeader" />
+                <TextBox x:Name="cameOutsideBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox44" Canvas.Left="920" Canvas.Top="454" Width="113" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="113" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Save Slot" Classes="groupHeader" />
+                <TextBox x:Name="saveSlotBoxBot" Canvas.Left="6" Canvas.Top="19" Width="101" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" Text="No File" />
+              </Canvas>
+              <Canvas x:Name="groupBox58" Canvas.Left="585" Canvas.Top="119" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="ML came in Mouth" Classes="groupHeader" />
+                <TextBox x:Name="mlCameInMouthBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox75" Canvas.Left="392" Canvas.Top="69" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Last outside at(1)" Classes="groupHeader" />
+                <TextBox x:Name="lastOutsideWithBotAtBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox76" Canvas.Left="585" Canvas.Top="69" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Last equipm. at(1)" Classes="groupHeader" />
+                <TextBox x:Name="lastEquipmentAtBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox77" Canvas.Left="6" Canvas.Top="219" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Last sex at(1)" Classes="groupHeader" />
+                <TextBox x:Name="lastFuckedAtBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <TextBlock x:Name="label7" Canvas.Left="8" Canvas.Top="488" Text="(1) Uses Game Time&#10;" TextWrapping="Wrap" />
+              <Canvas x:Name="groupBox73" Canvas.Left="199" Canvas.Top="219" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Last cuddled at(1)" Classes="groupHeader" />
+                <TextBox x:Name="lastCuddledAtBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox81" Canvas.Left="392" Canvas.Top="219" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Unique convos left" Classes="groupHeader" />
+                <TextBox x:Name="uniqueConversationsLeftTextBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox82" Canvas.Left="585" Canvas.Top="219" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Current horniness" Classes="groupHeader" />
+                <TextBox x:Name="currentHorninessTextBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+            </Canvas>
+          </Canvas>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem x:Name="tabPage7" Header="Misc Info">
+        <ScrollViewer HorizontalScrollBarVisibility="Auto">
+          <Canvas Width="1048" Height="513">
+            <Canvas x:Name="groupBox25" Canvas.Left="3" Canvas.Top="3" Width="1042" Height="507" Classes="opaque">
+              <Border Canvas.Top="7" Width="1042" Height="500" Classes="group" />
+              <TextBlock Canvas.Left="8" Text="Misc Values" Classes="groupHeader" />
+              <Canvas x:Name="groupBox26" Canvas.Left="6" Canvas.Top="20" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Game Stage(3)" Classes="groupHeader" />
+                <TextBox x:Name="gameStageBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox27" Canvas.Left="6" Canvas.Top="70" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Followers" Classes="groupHeader" />
+                <TextBox x:Name="followersTextBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox28" Canvas.Left="199" Canvas.Top="20" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Subs" Classes="groupHeader" />
+                <TextBox x:Name="subsTextBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox29" Canvas.Left="6" Canvas.Top="170" Width="392" Height="69" Classes="opaque">
+                <Border Canvas.Top="7" Width="392" Height="62" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Total Streamtime" Classes="groupHeader" />
+                <Canvas x:Name="groupBox31" Canvas.Left="6" Canvas.Top="19" Width="187" Height="44" Classes="opaque">
+                  <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                  <TextBlock Canvas.Left="8" Text="Raw" Classes="groupHeader" />
+                  <TextBox x:Name="totalStreamTimeRawBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+                </Canvas>
+                <Canvas x:Name="groupBox30" Canvas.Left="199" Canvas.Top="19" Width="187" Height="44" Classes="opaque">
+                  <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                  <TextBlock Canvas.Left="8" Text="Formatted(2)" Classes="groupHeader" />
+                  <TextBox x:Name="totalStreamTimeFormattedBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+                </Canvas>
+              </Canvas>
+              <Canvas x:Name="groupBox32" Canvas.Left="199" Canvas.Top="70" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Stream Donos" Classes="groupHeader" />
+                <TextBox x:Name="streamDonations" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox14" Canvas.Left="920" Canvas.Top="454" Width="113" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="113" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Save Slot" Classes="groupHeader" />
+                <TextBox x:Name="saveSlotBox" Canvas.Left="6" Canvas.Top="19" Width="101" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" Text="No File" />
+              </Canvas>
+              <Canvas x:Name="groupBox33" Canvas.Left="6" Canvas.Top="245" Width="392" Height="69" Classes="opaque">
+                <Border Canvas.Top="7" Width="392" Height="62" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Longest Stream" Classes="groupHeader" />
+                <Canvas x:Name="groupBox35" Canvas.Left="6" Canvas.Top="19" Width="187" Height="44" Classes="opaque">
+                  <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                  <TextBlock Canvas.Left="8" Text="Raw" Classes="groupHeader" />
+                  <TextBox x:Name="longestStreamRawBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+                </Canvas>
+                <Canvas x:Name="groupBox34" Canvas.Left="199" Canvas.Top="19" Width="187" Height="44" Classes="opaque">
+                  <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                  <TextBlock Canvas.Left="8" Text="Formatted(2)" Classes="groupHeader" />
+                  <TextBox x:Name="longestStreamFormattedBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+                </Canvas>
+              </Canvas>
+              <CheckBox x:Name="lightswitchCheckbox" IsEnabled="False" Canvas.Left="782" Canvas.Top="474" Content="Lightswitch" />
+              <Canvas x:Name="groupBox40" Canvas.Left="6" Canvas.Top="320" Width="392" Height="69" Classes="opaque">
+                <Border Canvas.Top="7" Width="392" Height="62" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Gametime" Classes="groupHeader" />
+                <Canvas x:Name="groupBox42" Canvas.Left="6" Canvas.Top="19" Width="187" Height="44" Classes="opaque">
+                  <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                  <TextBlock Canvas.Left="8" Text="Raw" Classes="groupHeader" />
+                  <TextBox x:Name="gameTimeRaw" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+                </Canvas>
+                <Canvas x:Name="groupBox41" Canvas.Left="199" Canvas.Top="19" Width="187" Height="44" Classes="opaque">
+                  <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                  <TextBlock Canvas.Left="8" Text="Formatted(2)" Classes="groupHeader" />
+                  <TextBox x:Name="gameTimeFormatted" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+                </Canvas>
+              </Canvas>
+              <Canvas x:Name="groupBox46" Canvas.Left="392" Canvas.Top="20" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Rent in(1)" Classes="groupHeader" />
+                <TextBox x:Name="rentTextBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox47" Canvas.Left="392" Canvas.Top="70" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Amount Streams" Classes="groupHeader" />
+                <TextBox x:Name="streamCountBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox48" Canvas.Left="404" Canvas.Top="320" Width="585" Height="69" Classes="opaque">
+                <Border Canvas.Top="7" Width="585" Height="62" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Old Maid" Classes="groupHeader" />
+                <Canvas x:Name="groupBox50" Canvas.Left="6" Canvas.Top="19" Width="187" Height="44" Classes="opaque">
+                  <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                  <TextBlock Canvas.Left="8" Text="Times Won" Classes="groupHeader" />
+                  <TextBox x:Name="timesWonOldMaidBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+                </Canvas>
+                <Canvas x:Name="groupBox49" Canvas.Left="199" Canvas.Top="19" Width="187" Height="44" Classes="opaque">
+                  <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                  <TextBlock Canvas.Left="8" Text="Times Lost" Classes="groupHeader" />
+                  <TextBox x:Name="timesLostOldMaidBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+                </Canvas>
+                <Canvas x:Name="groupBox51" Canvas.Left="392" Canvas.Top="19" Width="187" Height="44" Classes="opaque">
+                  <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                  <TextBlock Canvas.Left="8" Text="Times Ran Away" Classes="groupHeader" />
+                  <TextBox x:Name="timesRanAwayOldMaidBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+                </Canvas>
+              </Canvas>
+              <Canvas x:Name="groupBox52" Canvas.Left="404" Canvas.Top="245" Width="392" Height="69" Classes="opaque">
+                <Border Canvas.Top="7" Width="392" Height="62" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Chess" Classes="groupHeader" />
+                <Canvas x:Name="groupBox55" Canvas.Left="6" Canvas.Top="19" Width="187" Height="44" Classes="opaque">
+                  <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                  <TextBlock Canvas.Left="8" Text="Times Won" Classes="groupHeader" />
+                  <TextBox x:Name="timesWonChessBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+                </Canvas>
+                <Canvas x:Name="groupBox54" Canvas.Left="199" Canvas.Top="19" Width="187" Height="44" Classes="opaque">
+                  <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                  <TextBlock Canvas.Left="8" Text="Times Lost" Classes="groupHeader" />
+                  <TextBox x:Name="timesLostChessBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+                </Canvas>
+              </Canvas>
+              <Canvas x:Name="groupBox53" Canvas.Left="404" Canvas.Top="170" Width="392" Height="69" Classes="opaque">
+                <Border Canvas.Top="7" Width="392" Height="62" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Word Chain" Classes="groupHeader" />
+                <Canvas x:Name="groupBox57" Canvas.Left="6" Canvas.Top="19" Width="187" Height="44" Classes="opaque">
+                  <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                  <TextBlock Canvas.Left="8" Text="Times Won" Classes="groupHeader" />
+                  <TextBox x:Name="timesWonWordChainBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+                </Canvas>
+                <Canvas x:Name="groupBox56" Canvas.Left="199" Canvas.Top="19" Width="187" Height="44" Classes="opaque">
+                  <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                  <TextBlock Canvas.Left="8" Text="Times Lost" Classes="groupHeader" />
+                  <TextBox x:Name="timesLostWordChainBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+                </Canvas>
+              </Canvas>
+              <TextBlock x:Name="label1" Canvas.Left="5" Canvas.Top="440" Text="(1) Cannot be changed, rent is always on Monday&#10;(2) Converted for readability, not an actual value&#10;(3) No support will be given if changed&#10;(4) In some way related to the Church Questline" TextWrapping="Wrap" />
+              <Canvas x:Name="groupBox60" Canvas.Left="850" Canvas.Top="20" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="&quot;Search&quot;(4)" Classes="groupHeader" />
+                <TextBox x:Name="searchTextBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox74" Canvas.Left="585" Canvas.Top="70" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Last Stream at(5)" Classes="groupHeader" />
+                <TextBox x:Name="lastStreamedAtBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <TextBlock x:Name="label5" Canvas.Left="322" Canvas.Top="482" Text="(5) Uses Game Time" TextWrapping="Wrap" />
+              <Canvas x:Name="groupBox78" Canvas.Left="850" Canvas.Top="70" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Nun Points(4,5)" Classes="groupHeader" />
+                <TextBox x:Name="nunPointsBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox79" Canvas.Left="850" Canvas.Top="120" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="PriestBot Point(4,5)" Classes="groupHeader" />
+                <TextBox x:Name="priestBotPointsBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox80" Canvas.Left="6" Canvas.Top="120" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Weekday(1)" Classes="groupHeader" />
+                <TextBox x:Name="weekdayTextBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox84" Canvas.Left="585" Canvas.Top="20" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Weekly Rent" Classes="groupHeader" />
+                <TextBox x:Name="weeklyRentTextBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+              <Canvas x:Name="groupBox85" Canvas.Left="199" Canvas.Top="120" Width="187" Height="44" Classes="opaque">
+                <Border Canvas.Top="7" Width="187" Height="37" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Notes" Classes="groupHeader" />
+                <TextBox x:Name="notesTextBox" Canvas.Left="6" Canvas.Top="19" Width="175" Height="19" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+              </Canvas>
+            </Canvas>
+          </Canvas>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem x:Name="tabPage4" Header="Websites">
+        <ScrollViewer HorizontalScrollBarVisibility="Auto">
+          <Canvas Width="1048" Height="513">
+            <Canvas x:Name="visitedWebsiteGroupBox" IsVisible="False" Canvas.Left="3" Canvas.Top="33" Width="1042" Height="477" Classes="opaque">
+              <Border Canvas.Top="7" Width="1042" Height="470" Classes="group" />
+              <TextBlock Canvas.Left="8" Text="Visited Websites" Classes="groupHeader" />
+              <ListBox x:Name="websitesCheckBoxes" IsEnabled="False" ScrollViewer.VerticalScrollBarVisibility="Disabled" ScrollViewer.HorizontalScrollBarVisibility="Auto" Canvas.Left="6" Canvas.Top="19" Width="1031" Height="454">
+                <ListBox.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <WrapPanel Orientation="Vertical" />
+                  </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+                <CheckBox Content="adredirect.ic" Tag="adredirect.ic" />
+                <CheckBox Content="bang.ic" Tag="bang.ic" />
+                <CheckBox Content="bang.ic/email" Tag="bang.ic/email" />
+                <CheckBox Content="blackjack.casino.ic" Tag="blackjack.casino.ic" />
+                <CheckBox Content="casino.ic" Tag="casino.ic" />
+                <CheckBox Content="casino.ic/tokens" Tag="casino.ic/tokens" />
+                <CheckBox Content="cockcockcockcockcock.ic" Tag="cockcockcockcockcock.ic" />
+                <CheckBox Content="cocktracts.ic" Tag="cocktracts.ic" />
+                <CheckBox Content="cocktracts.ic/available" Tag="cocktracts.ic/available" />
+                <CheckBox Content="cocktracts.ic/contract" Tag="cocktracts.ic/contract" />
+                <CheckBox Content="cocktracts.ic/help" Tag="cocktracts.ic/help" />
+                <CheckBox Content="cocktracts.ic/partner" Tag="cocktracts.ic/partner" />
+                <CheckBox Content="cocktracts.ic/partners" Tag="cocktracts.ic/partners" />
+                <CheckBox Content="cocktwitch.ic" Tag="cocktwitch.ic" />
+                <CheckBox Content="cocktwitch.ic/leaderboard" Tag="cocktwitch.ic/leaderboard" />
+                <CheckBox Content="cocktwitch.ic/stats" Tag="cocktwitch.ic/stats" />
+                <CheckBox Content="dickcheese.ic" Tag="dickcheese.ic" />
+                <CheckBox Content="dickcheese.ic/1" Tag="dickcheese.ic/1" />
+                <CheckBox Content="dickcheese.ic/2" Tag="dickcheese.ic/2" />
+                <CheckBox Content="duck.ic" Tag="duck.ic" />
+                <CheckBox Content="fedup.ic" Tag="fedup.ic" />
+                <CheckBox Content="hotanimebabes.ic" Tag="hotanimebabes.ic" />
+                <CheckBox Content="ladyparts.ic" Tag="ladyparts.ic" />
+                <CheckBox Content="losefatquickly.ic" Tag="losefatquickly.ic" />
+                <CheckBox Content="patriciascookingblog.food/blog" Tag="patriciascookingblog.food/blog" />
+                <CheckBox Content="patriciascookingblog.food/login" Tag="patriciascookingblog.food/login" />
+                <CheckBox Content="patriciascookingblog.food/main" Tag="patriciascookingblog.food/main" />
+                <CheckBox Content="peepee.ic" Tag="peepee.ic" />
+                <CheckBox Content="pixelglasses.ic" Tag="pixelglasses.ic" />
+                <CheckBox Content="realmenfishing.ic" Tag="realmenfishing.ic" />
+                <CheckBox Content="slots.casino.ic" Tag="slots.casino.ic" />
+                <CheckBox Content="stonks.ic" Tag="stonks.ic" />
+              </ListBox>
+            </Canvas>
+            <Button x:Name="button2" Canvas.Left="4" Canvas.Top="4" Width="113" Height="23" Content="Show Websites" Click="Button2_Click" />
+          </Canvas>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem x:Name="tabPage5" Header="Achievements">
+        <ScrollViewer HorizontalScrollBarVisibility="Auto">
+          <Canvas Width="1048" Height="513">
+            <Button x:Name="button1" Canvas.Left="4" Canvas.Top="4" Width="113" Height="23" Content="Show Achievements" Click="Button1_Click" />
+            <Canvas x:Name="achievementsPanel" IsVisible="False" Canvas.Left="4" Canvas.Top="34" Width="1041" Height="476" Classes="opaque">
+              <Canvas x:Name="groupBox5" Canvas.Left="4" Canvas.Top="189" Width="1034" Height="284" Classes="opaque">
+                <Border Canvas.Top="7" Width="1034" Height="277" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Misc Achievements" Classes="groupHeader" />
+                <ListBox x:Name="checkedListBox2" IsEnabled="False" ScrollViewer.VerticalScrollBarVisibility="Disabled" ScrollViewer.HorizontalScrollBarVisibility="Auto" Canvas.Left="6" Canvas.Top="19" Width="434" Height="259">
+                  <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <WrapPanel Orientation="Vertical" />
+                    </ItemsPanelTemplate>
+                  </ListBox.ItemsPanel>
+                  <CheckBox Content="ending-ballsexploded" Tag="ending-ballsexploded" />
+                  <CheckBox Content="ending-goodEnd1" Tag="ending-goodEnd1" />
+                  <CheckBox Content="ending-badEnd1" Tag="ending-badEnd1" />
+                  <CheckBox Content="ending-badEnd2" Tag="ending-badEnd2" />
+                  <CheckBox Content="ending-badEnd3" Tag="ending-badEnd3" />
+                  <CheckBox Content="ending-badEnd4.1" Tag="ending-badEnd4.1" />
+                  <CheckBox Content="ending-badEnd4.2" Tag="ending-badEnd4.2" />
+                  <CheckBox Content="ending-healthEnd" Tag="ending-healthEnd" />
+                  <CheckBox Content="ending-fedEnd" Tag="ending-fedEnd" />
+                  <CheckBox Content="ending-schizoEnd" Tag="ending-schizoEnd" />
+                  <CheckBox Content="ending-genericSchizoEnd" Tag="ending-genericSchizoEnd" />
+                  <CheckBox Content="ending-KilledByADirtyCop1" Tag="ending-KilledByADirtyCop1" />
+                  <CheckBox Content="ending-KilledByADirtyCop2" Tag="ending-KilledByADirtyCop2" />
+                  <CheckBox Content="ending-theyKnowOblivious" Tag="ending-theyKnowOblivious" />
+                  <CheckBox Content="ending-theyKnow" Tag="ending-theyKnow" />
+                  <CheckBox Content="bigdaddyhurtSecretEpilogue" Tag="bigdaddyhurtSecretEpilogue" />
+                  <CheckBox Content="saveEdited" Tag="saveEdited" />
+                </ListBox>
+                <TextBox x:Name="richTextBox7" Canvas.Left="444" Canvas.Top="19" Width="584" Height="259" AcceptsReturn="True" TextWrapping="Wrap" Text="ending-ballsexploded --- &quot;Too much juice...&quot;&#10;ending-goodEnd1 --- &quot;Selling your bot&quot;&#10;ending-badEnd1 --- &quot;Termination of tenancy&quot;&#10;ending-badEnd2 --- &quot;Failure...&quot;&#10;ending-badEnd3 --- &quot;Coward...&quot;&#10;ending-badEnd4.1 --- &quot;Termination of tenancy v2: hobo&quot;&#10;ending-badEnd4.2 --- &quot;Termination of tenancy v2: murder&quot;&#10;ending-healthEnd --- &quot;Starvation&quot;&#10;ending-fedEnd --- &quot;Got caught...&quot;&#10;ending-schizoEnd --- &quot;I'm not crazy...&quot;&#10;ending-genericSchizoEnd --- &quot;Wall-kun&quot;&#10;ending-KilledByADirtyCop1 --- &quot;Never trust the cops...&quot;&#10;ending-KilledByADirtyCop2 --- &quot;Never trust the cops... AGAIN&quot;&#10;ending-theyKnowOblivious --- &quot;They know... (oblivious)&quot;&#10;ending-theyKnow --- &quot;They know...&quot;&#10;bigdaddyhurtSecretEpilogue --- Not an ending by itself but part of &quot;They know...&quot;. - Met bigdaddyhurt but didn't continue his storyline&#10;saveEdited --- Used the iamacheater website." />
+              </Canvas>
+              <Canvas x:Name="groupBox4" Canvas.Left="4" Canvas.Top="3" Width="1034" Height="180" Classes="opaque">
+                <Border Canvas.Top="7" Width="1034" Height="173" Classes="group" />
+                <TextBlock Canvas.Left="8" Text="Church Achievements" Classes="groupHeader" />
+                <ListBox x:Name="checkedListBox1" IsEnabled="False" Canvas.Left="4" Canvas.Top="19" Width="171" Height="154">
+                  <CheckBox Content="church-endSpotkanie2B" Tag="church-endSpotkanie2B" />
+                  <CheckBox Content="church-endTheWorstEnd" Tag="church-endTheWorstEnd" />
+                  <CheckBox Content="church-endIdontknow" Tag="church-endIdontknow" />
+                  <CheckBox Content="church-endJustGoThereGood" Tag="church-endJustGoThereGood" />
+                  <CheckBox Content="church-endJustGoThereBad" Tag="church-endJustGoThereBad" />
+                </ListBox>
+                <TextBox x:Name="richTextBox6" Canvas.Left="181" Canvas.Top="85" Width="251" Height="20" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" Text="&quot;The not good enough ending&quot;" />
+                <TextBox x:Name="richTextBox12" Canvas.Left="181" Canvas.Top="68" Width="251" Height="20" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" Text="&quot;The good ending&quot;" />
+                <TextBox x:Name="richTextBox3" Canvas.Left="181" Canvas.Top="52" Width="251" Height="20" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" Text="&quot;I don't Know&quot; Ending" />
+                <TextBox x:Name="richTextBox4" Canvas.Left="181" Canvas.Top="19" Width="251" Height="20" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" Text="&quot;The oblivious ending&quot;" />
+                <TextBox x:Name="richTextBox5" Canvas.Left="181" Canvas.Top="36" Width="251" Height="20" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" Text="&quot;The worst ending&quot;" />
+              </Canvas>
+            </Canvas>
+          </Canvas>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem x:Name="tabPage8" Header="Save Editing">
+        <ScrollViewer HorizontalScrollBarVisibility="Auto">
+          <Canvas Width="1048" Height="513">
+            <TextBox x:Name="richTextBox2" Canvas.Left="0" Canvas.Top="0" Width="1040" Height="137" AcceptsReturn="True" TextWrapping="Wrap" Text="WARNING! This feature is in testing and your save will most likely be corrupted! Keep a backup!&#10;The options will be unlocked when you agree that you have read this text and acknowledge that any loss of data will be your fault, will be on you alone, and that this feature more likely than not corrupt the selected save, if not every save.&#10;" />
+            <CheckBox x:Name="saveEditConsentBox" Canvas.Left="9" Canvas.Top="143" Content="I acknowledge and understand that using this feature may result in breaking or compromising&#10;my save games, and I assume full responsibility for any potential loss of progress or data." IsCheckedChanged="SaveEditConsentBox_CheckedChanged" />
+            <Canvas x:Name="saveEditGroupBox" Canvas.Left="0" Canvas.Top="179" Width="1045" Height="331" Classes="opaque">
+              <Border Canvas.Top="7" Width="1045" Height="324" Classes="group" />
+              <TextBlock Canvas.Left="8" Text="Save Editing" Classes="groupHeader" />
+              <Button x:Name="createBackupButton" IsEnabled="False" Canvas.Left="3" Canvas.Top="221" Width="370" Height="50" Content="Create Backup" Click="CreateBackupButton_Click" />
+              <Button x:Name="guideButton" IsEnabled="False" Canvas.Left="379" Canvas.Top="221" Width="370" Height="50" Content="Guide" Click="GuideButton_Click" />
+              <Button x:Name="saveButton" IsEnabled="False" Canvas.Left="3" Canvas.Top="277" Width="746" Height="50" Content="Save (Overwrites current save!)" Click="SaveButton_Click" />
+              <Image x:Name="pictureBox2" Canvas.Left="760" Canvas.Top="44" Width="280" Height="280" Stretch="Uniform" />
+              <TextBlock x:Name="label6" Canvas.Left="811" Canvas.Top="309" Text="Remember to keep her safe (and filled)"
+                Background="{DynamicResource SystemRegionBrush}" Padding="4,0" />
+            </Canvas>
+          </Canvas>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem x:Name="tabPage9" Header="Commands">
+        <ScrollViewer HorizontalScrollBarVisibility="Auto">
+          <Canvas Width="1048" Height="513">
+            <Canvas x:Name="commandsGroupBox" Canvas.Left="3" Canvas.Top="3" Width="1042" Height="507" Classes="opaque">
+              <Border Canvas.Top="7" Width="1042" Height="500" Classes="group" />
+              <TextBlock Canvas.Left="8" Text="Commands" Classes="groupHeader" />
+              <TextBox x:Name="commandsTextBox" Canvas.Left="5" Canvas.Top="19" Width="1031" Height="482" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" Text="&quot;C:\system\debug\reports\report_1.txt&quot; --- Sys Report 1 Virus attack, DT?&#10;&quot;C:\system\debug\reports\report_2.txt&quot; --- Sys Report 2 - if 3, must be 2 and 1&#10;&quot;C:\system\debug\reports\report_3.txt&quot; --- Sys Report 3 - Found after prologue, cutscene of console.&#10;&quot;F:\files\research\journal\1574_12_12.txt&quot; --- Journal Text of Derry Tavis&#10;&quot;F:\Jun\system\safety\Asimov3.xftt&quot; --- Access Denied&#10;F:\files\research\journal\1578_12_16.txt&#10;F:\files\research\journal\1580_12_18.txt&#10;&#10;PlayVideo --- Uses file path to play a given video (e.g. [ PlayVideo &quot;C:\Videos\Meruccubus.mp4&quot; ] )&#10;&#10;VV Prompts (add &quot;vv&quot; before the command)&#10;&#10;lust&#10;sympathy&#10;mood&#10;isNaked&#10;cumInsideAnalMl&#10;cumInsideVaginaMl&#10;cumInsideStomachMl&#10;masterCumExtractedMl&#10;timeSinceLastHeadpat&#10;timeSinceLastSex&#10;timeSinceLastTalkWithMaster&#10;Horniness&#10;MasterName&#10;SelfName&#10;timesCameMouth&#10;timeCameInsideVagina&#10;timeCameInsideAnal" />
+            </Canvas>
+          </Canvas>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem x:Name="tabPage3" Header="Debug">
+        <ScrollViewer HorizontalScrollBarVisibility="Auto">
+          <Canvas Width="1048" Height="513">
+            <ListBox x:Name="debugTextBox" Canvas.Left="0" Canvas.Top="0" Width="1048" Height="513"
+                FontFamily="Consolas, Menlo, monospace"
+                ScrollViewer.HorizontalScrollBarVisibility="Auto">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                  <TextBlock Text="{Binding}" />
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+              <ListBox.ContextMenu>
+                <ContextMenu>
+                  <MenuItem Header="Copy all" Click="CopyDebugText_Click" />
+                </ContextMenu>
+              </ListBox.ContextMenu>
+            </ListBox>
+          </Canvas>
+        </ScrollViewer>
+      </TabItem>
+    </TabControl>
+  </DockPanel>
+</Window>

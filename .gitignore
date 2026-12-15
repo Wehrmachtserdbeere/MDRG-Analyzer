@@ -1,4 +1,14 @@
-/bin/
-/obj/
-/.vs/
-*.zip
+# Build output
+bin/
+obj/
+publish*/
+Built Versions/
+
+# Visual Studio personal files
+.vs/
+*.user
+*.suo
+
+# Save files, backups and temporary files
+*.mdrg
+*.tmp

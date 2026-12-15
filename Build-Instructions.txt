@@ -1,0 +1,64 @@
+MDRG ANALYZER MULTI-PLATFORM - BUILD INSTRUCTIONS
+=================================================
+
+WHAT YOU NEED
+- .NET 10 SDK
+- An internet connection for the first build (to download packages)
+
+Run every command from the folder that contains
+"MDRG Analyzer Multi-Platform.csproj".
+
+The builds go into "..\MDRG-release", which is next to the project folder,
+not inside it. This stops a later build from picking up old copies of the
+.resx files. If you have old "publish" or "publish-linux" folders inside
+the project folder, delete them.
+
+Delete the old release folder before building a new version.
+
+
+1. TEST THAT IT BUILDS
+----------------------
+dotnet run
+
+
+2. WINDOWS
+----------
+dotnet publish "MDRG Analyzer Multi-Platform.csproj" -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none -o "..\MDRG-release\win-x64"
+
+
+3. LINUX
+--------
+dotnet publish "MDRG Analyzer Multi-Platform.csproj" -c Release -r linux-x64 --self-contained false -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none -o "..\MDRG-release\linux-x64"
+
+
+4. MACOS (Apple Silicon, not tested)
+------------------------------------
+dotnet publish "MDRG Analyzer Multi-Platform.csproj" -c Release -r osx-arm64 --self-contained false -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none -o "..\MDRG-release\osx-arm64"
+
+For Intel Macs, replace osx-arm64 with osx-x64 (twice).
+
+
+5. BEFORE ZIPPING
+-----------------
+- Delete any .pdb files in the release folder.
+- Keep the Assets folder next to the program.
+- Zip each platform's folder separately.
+
+
+6. TEST THE PUBLISHED COPY
+--------------------------
+- Images appear.
+- Languages switch.
+- Saving and backup work (use a COPY of a save file).
+
+
+NOTES FOR USERS
+---------------
+- The .NET 10 Runtime must be installed.
+  (To bundle it instead, use "--self-contained true". The download is bigger.)
+- Linux and macOS: open a terminal in the program's folder and run
+
+      chmod +x "MDRG Analyzer Multi-Platform"
+      ./"MDRG Analyzer Multi-Platform"
+
+- macOS may block the app because it is not signed.

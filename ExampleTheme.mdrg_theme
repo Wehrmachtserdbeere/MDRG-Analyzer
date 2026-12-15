@@ -1,0 +1,12 @@
+[
+  {
+    "NameEN": "Midnight Blue",
+    "NameDE": "Mitternachtsblau",
+    "NameZH": "午夜蓝",
+    "NameJA": "ミッドナイトブルー",
+    "NameES": "Azul Medianoche",
+    "NamePT": "Azul Meia-Noite",
+    "BGA": 255, "BGR": 25, "BGG": 25, "BGB": 60,
+    "FGA": 255, "FGR": 225, "FGG": 225, "FGB": 240
+  }
+]

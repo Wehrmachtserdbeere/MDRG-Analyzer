@@ -1,0 +1,11 @@
+<Project>
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+
+    <!-- The .resx files are read as plain files at run time, not compiled. -->
+    <EmbeddedResource Remove="Assets\Lang\**" />
+    <None Remove="Assets\Lang\**;Assets\Images\**" />
+    <None Include="Assets\Lang\**;Assets\Images\**" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="README.md;Instruction-Video.mp4;Build-Instructions.txt;Measure-Usage.ps1;ExampleTheme.mdrg_theme" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
