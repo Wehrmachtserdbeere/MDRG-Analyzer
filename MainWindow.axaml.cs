@@ -144,7 +144,7 @@ public partial class MainWindow : Window
         }
         catch (InvalidSaveFileException ex)
         {
-            await Error(Loc.S("InvalidSaveFileError") + "\n\n" + ex.Message);
+            await Error(InvalidSaveMessage(ex));
         }
         catch (Exception ex)
         {
@@ -246,13 +246,25 @@ public partial class MainWindow : Window
         }
         catch (InvalidSaveFileException ex)
         {
-            await Error(Loc.S("InvalidSaveFileError") + "\n\n" + ex.Message);
+            await Error(InvalidSaveMessage(ex));
         }
         catch (Exception ex)
         {
             await Error(Loc.S("SavedataLoadingUnknownError") + ex.Message);
         }
     }
+
+    /// <summary>
+    /// Maps a rejected save file to the localized message the original WinForms app showed.
+    /// Empty "savedata" means the file was never exported by the game; "null" savedata gets
+    /// its own hint. Everything else falls back to the generic invalid-file message.
+    /// </summary>
+    private static string InvalidSaveMessage(InvalidSaveFileException ex) => ex.Kind switch
+    {
+        InvalidSaveKind.EmptySavedata => Loc.S("SavedataLoadingNoSavedataErrorText"),
+        InvalidSaveKind.NullSavedata => Loc.S("SavedataLoadingNullErrorText"),
+        _ => Loc.S("InvalidSaveFileError") + "\n\n" + ex.Message
+    };
 
     private static string FormatMinutes(string? raw)
     {

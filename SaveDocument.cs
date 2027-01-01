@@ -8,10 +8,28 @@ using Newtonsoft.Json.Linq;
 
 namespace MDRG_Analyzer_Multi_Platform;
 
+/// <summary>Why a file or slot was rejected, so the UI can pick the right localized message.</summary>
+public enum InvalidSaveKind
+{
+    /// <summary>The file or slot lacks the expected structure.</summary>
+    NotASaveFile,
+    /// <summary>A slot's "savedata" is empty, which happens when the save was never exported.</summary>
+    EmptySavedata,
+    /// <summary>A slot's "savedata" is the literal string "null".</summary>
+    NullSavedata,
+    /// <summary>A slot's "savedata" exists but cannot be parsed as a JSON object.</summary>
+    CorruptSavedata
+}
+
 /// <summary>Thrown when a file parses as JSON but is not a valid MDRG save file.</summary>
 public sealed class InvalidSaveFileException : Exception
 {
-    public InvalidSaveFileException(string message) : base(message) { }
+    public InvalidSaveKind Kind { get; }
+
+    public InvalidSaveFileException(InvalidSaveKind kind, string message) : base(message)
+    {
+        Kind = kind;
+    }
 }
 
 /// <summary>Reads and writes a save file. Contains no UI code.</summary>
@@ -43,7 +61,7 @@ public sealed class SaveDocument
     // Structural validation: a file that parses as JSON but lacks the expected shape
     // is reported as "not a valid MDRG save file" instead of throwing NullReferenceException.
     private static JArray ValidSaves(JObject root) => root["saves"] as JArray
-        ?? throw new InvalidSaveFileException("The file has no \"saves\" array.");
+        ?? throw new InvalidSaveFileException(InvalidSaveKind.NotASaveFile, "The file has no \"saves\" array.");
 
     private static JToken ValidSlot(JArray saves, int index)
     {
@@ -56,8 +74,21 @@ public sealed class SaveDocument
     {
         var raw = slot["savedata"];
         if (raw == null || raw.Type == JTokenType.Null)
-            throw new InvalidSaveFileException($"Save slot {index + 1} has no \"savedata\" field.");
-        return Parse(raw.ToString());
+            throw new InvalidSaveFileException(InvalidSaveKind.NotASaveFile, $"Save slot {index + 1} has no \"savedata\" field.");
+        var text = raw.ToString();
+        if (string.IsNullOrWhiteSpace(text))
+            throw new InvalidSaveFileException(InvalidSaveKind.EmptySavedata, $"Save slot {index + 1} has empty save data.");
+        if (string.Equals(text.Trim(), "null", StringComparison.OrdinalIgnoreCase))
+            throw new InvalidSaveFileException(InvalidSaveKind.NullSavedata, $"Save slot {index + 1} has \"null\" save data.");
+        try
+        {
+            return Parse(text);
+        }
+        catch (JsonException ex)
+        {
+            // The slot's savedata is not a JSON object (truncated, corrupt, or the literal "null").
+            throw new InvalidSaveFileException(InvalidSaveKind.CorruptSavedata, $"Save slot {index + 1} has unreadable save data: {ex.Message}");
+        }
     }
 
     public int SlotCount => ValidSaves(_root).Count;
