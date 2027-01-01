@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Text.RegularExpressions;
+using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -14,13 +15,14 @@ using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform.Storage;
 using Avalonia.Styling;
+using Avalonia.Svg.Skia;
 using Newtonsoft.Json.Linq;
 
 namespace MDRG_Analyzer_Multi_Platform;
 
 public partial class MainWindow : Window
 {
-    private const string AppVersion = "2.0.0";
+    private const string AppVersion = "2.0.1";
     private const string RepoUrl = "https://github.com/Wehrmachtserdbeere/MDRG-Analyzer";
     private const string DeveloperWebsite = "https://wehrmachtserdbeere.github.io/";
     private const string MdrgServerLink = "https://discord.gg/inccel";
@@ -28,6 +30,11 @@ public partial class MainWindow : Window
 
     private SaveDocument? _save;
     private int _slot = -1;
+    private bool _isSaving;
+    private AppTheme? _currentTheme;
+    private string? _logoPath;
+    private bool _logoWhite;
+    private readonly CancellationTokenSource _updateCheckCts = new();
 
     public MainWindow()
     {
@@ -37,6 +44,12 @@ public partial class MainWindow : Window
         Opened += async (_, _) =>
         {
             await CheckForUpdate(isStartup: true);
+        };
+        Closed += (_, _) =>
+        {
+            // Abort any in-flight update check so a hung request can't outlive the window.
+            _updateCheckCts.Cancel();
+            _updateCheckCts.Dispose();
         };
     }
 
@@ -126,7 +139,12 @@ public partial class MainWindow : Window
             _save = save;
             _slot = -1;
             AddRadioButtons(count);
+            ClearValues(); // don't keep showing the previous file's values until a slot is picked
             ShowDebugText(save.Content);
+        }
+        catch (InvalidSaveFileException ex)
+        {
+            await Error(Loc.S("InvalidSaveFileError") + "\n\n" + ex.Message);
         }
         catch (Exception ex)
         {
@@ -174,6 +192,28 @@ public partial class MainWindow : Window
         await ReloadValues();
     }
 
+    /// <summary>
+    /// Clears every save-derived value so a freshly loaded file doesn't show stale data
+    /// from the previous file until the user picks a slot.
+    /// </summary>
+    private void ClearValues()
+    {
+        foreach (var box in Bindings().Values)
+            box.Text = "";
+        notesTextBox.Text = "";
+        rentTextBox.Text = "";
+        weekdayTextBox.Text = "";
+        totalStreamTimeFormattedBox.Text = "";
+        longestStreamFormattedBox.Text = "";
+        gameTimeRaw.Text = "";
+        gameTimeFormatted.Text = "";
+        saveSlotBox.Text = saveSlotBoxBot.Text = saveSlotBoxGen.Text = infoSaveBox.Text = "";
+        lightswitchCheckbox.IsChecked = false;
+        foreach (var list in new[] { checkedListBox1, checkedListBox2, websitesCheckBoxes })
+            foreach (var box in Boxes(list))
+                box.IsChecked = false;
+    }
+
     private async Task ReloadValues()
     {
         if (_save == null || _slot < 0) return;
@@ -186,20 +226,10 @@ public partial class MainWindow : Window
 
             string status = SaveDocument.Display(data["statusText"]);
             rentTextBox.Text = status;
-            weekdayTextBox.Text = Loc.S(status.ToLowerInvariant() switch
-            {
-                "rent today!" or "rent in 7 days" => "WeekDaysMonday",
-                "rent in 1 day" => "WeekDaysSunday",
-                "rent in 2 days" => "WeekDaysSaturday",
-                "rent in 3 days" => "WeekDaysFriday",
-                "rent in 4 days" => "WeekDaysThursday",
-                "rent in 5 days" => "WeekDaysWednesday",
-                "rent in 6 days" => "WeekDaysTuesday",
-                _ => "WeekDaysUnknown"
-            });
+            weekdayTextBox.Text = Loc.S(WeekdayKey(status));
 
             notesTextBox.Text = _save.Notes(_slot);
-            lightswitchCheckbox.IsChecked = data.Value<bool?>("lightSwitchOn") ?? false;
+            lightswitchCheckbox.IsChecked = SaveDocument.ReadBool(data["lightSwitchOn"]);
 
             string slotText = $"{_save.SlotNumber(_slot) + 1}"; // in-game slot number
             saveSlotBox.Text = saveSlotBoxBot.Text = saveSlotBoxGen.Text = infoSaveBox.Text = slotText;
@@ -214,24 +244,36 @@ public partial class MainWindow : Window
             Tick(checkedListBox1, achievements);
             Tick(checkedListBox2, achievements);
         }
+        catch (InvalidSaveFileException ex)
+        {
+            await Error(Loc.S("InvalidSaveFileError") + "\n\n" + ex.Message);
+        }
         catch (Exception ex)
         {
             await Error(Loc.S("SavedataLoadingUnknownError") + ex.Message);
         }
     }
 
-    private static string FormatMinutes(string? raw) =>
-        long.TryParse(raw, out var m) ? $"{m / 1440}d;{m % 1440 / 60}h;{m % 60}m" : "";
+    private static string FormatMinutes(string? raw)
+    {
+        if (!long.TryParse(raw, out var m)) return "";
+        m = Math.Max(m, 0); // Negative durations are invalid data; clamp so we never print e.g. "0d;-1h;-30m".
+        return $"{m / 1440}d;{m % 1440 / 60}h;{m % 60}m";
+    }
 
     private static IEnumerable<CheckBox> Boxes(ListBox list) => list.Items.OfType<CheckBox>();
 
     private static void Tick(ListBox list, HashSet<string> values)
     {
         foreach (var box in Boxes(list))
-            box.IsChecked = values.Contains((string)box.Tag!);
+            if (box.Tag is string name) // skip boxes without a string Tag instead of throwing
+                box.IsChecked = values.Contains(name);
     }
 
-    private static List<string> Names(IEnumerable<CheckBox> boxes) => boxes.Select(b => (string)b.Tag!).ToList();
+    // Returns the names (stored in each CheckBox's Tag) of the given checkboxes as a List<string>.
+    // Boxes whose Tag is not a string are skipped rather than throwing.
+    // The [.. ...] is a C# 12 collection expression that spreads the Select results into a new list.
+    private static List<string> Names(IEnumerable<CheckBox> boxes) => [.. boxes.Select(b => b.Tag).OfType<string>()];
 
     // ---------------------------------------------------------------- Saving
 
@@ -242,6 +284,12 @@ public partial class MainWindow : Window
             await Error(Loc.S("SavedataSavingErrorText"));
             return;
         }
+
+        // A save is already running.
+        if (_isSaving) return;
+        _isSaving = true;
+        // Give the User an indication that we're saving rn.
+        saveButton.IsEnabled = false;
 
         var achievementBoxes = Boxes(checkedListBox1).Concat(Boxes(checkedListBox2)).ToList();
         var websiteBoxes = Boxes(websitesCheckBoxes).ToList();
@@ -262,6 +310,13 @@ public partial class MainWindow : Window
         {
             await Error(Loc.S("SavedataSavingErrorText") + "\n\n" + ex.Message);
         }
+        finally
+        {
+            // We are no longer actively saving, we can start saving again.
+            _isSaving = false;
+            // Give the User an indication that we're done saving, unless they manage to uncheck the consent box.
+            saveButton.IsEnabled = saveEditConsentBox.IsChecked == true;
+        }
     }
 
     private async void CreateBackupButton_Click(object? sender, RoutedEventArgs e)
@@ -275,7 +330,7 @@ public partial class MainWindow : Window
         {
             var directory = Path.GetDirectoryName(_save.FilePath)!;
             int highest = Directory.GetFiles(directory, "save_backup_*.mdrg")
-                .Select(f => Regex.Match(Path.GetFileName(f), @"^save_backup_(\d+)\.mdrg$"))
+                .Select(f => BackupRegex().Match(Path.GetFileName(f)))
                 .Where(m => m.Success)
                 .Select(m => int.TryParse(m.Groups[1].Value, out var n) ? n : 0)
                 .DefaultIfEmpty(0)
@@ -290,27 +345,41 @@ public partial class MainWindow : Window
         }
     }
 
+    [GeneratedRegex(@"^save_backup_(\d+)\.mdrg$")]
+    private static partial Regex BackupRegex();
+
     private void SaveEditConsentBox_CheckedChanged(object? sender, RoutedEventArgs e)
     {
+        bool unlocked = saveEditConsentBox.IsChecked == true;
         foreach (var group in new[] { groupBox3, groupBox15, groupBox25, saveEditGroupBox, groupBox4, groupBox5 })
-            ToggleControls(group);
-        websitesCheckBoxes.IsEnabled = !websitesCheckBoxes.IsEnabled;
+            ToggleControls(group, unlocked);
+        websitesCheckBoxes.IsEnabled = unlocked;
     }
 
-    private void ToggleControls(Canvas group)
+    // True for boxes that show derived or static text and are not part of Bindings(),
+    // so any edit to them would be silently discarded on save. They must never become
+    // editable via the save-edit toggle.
+    private bool IsDisplayOnly(TextBox box) =>
+        box == weekdayTextBox || box == rentTextBox ||
+        box == totalStreamTimeFormattedBox || box == longestStreamFormattedBox ||
+        box == gameTimeRaw || box == gameTimeFormatted ||
+        box == saveSlotBox || box == saveSlotBoxBot || box == saveSlotBoxGen || box == infoSaveBox ||
+        box.Name?.StartsWith("richTextBox") == true;
+
+    private void ToggleControls(Canvas group, bool unlocked)
     {
         foreach (var child in group.Children)
         {
             switch (child)
             {
-                case TextBox box when box != weekdayTextBox && box != rentTextBox:
-                    box.IsReadOnly = !box.IsReadOnly;
+                case TextBox box when !IsDisplayOnly(box):
+                    box.IsReadOnly = !unlocked;
                     break;
                 case Button or ListBox: // Button includes CheckBox
-                    child.IsEnabled = !child.IsEnabled;
+                    child.IsEnabled = unlocked;
                     break;
                 case Canvas inner:
-                    ToggleControls(inner);
+                    ToggleControls(inner, unlocked);
                     break;
             }
         }
@@ -356,7 +425,10 @@ public partial class MainWindow : Window
                 case TextBlock label:
                     label.Text = text;
                     break;
-                // Don't overwrite values already loaded from a save.
+                // Don't overwrite values already loaded from a save. The richTextBox* and
+                // commandsTextBox boxes are exempt because they hold static, translated reference
+                // text (never save data) and must be refreshed on every language change; they are
+                // read-only, so refreshing them cannot discard user input.
                 case TextBox box when _save == null || box.Name!.StartsWith("richTextBox") || box == commandsTextBox:
                     box.Text = text;
                     break;
@@ -365,14 +437,47 @@ public partial class MainWindow : Window
                     break;
                 case Canvas canvas:
                     var header = canvas.Children.OfType<TextBlock>().FirstOrDefault(t => t.Classes.Contains("groupHeader"));
-                    if (header != null) header.Text = text;
+                    header?.Text = text;
                     break;
             }
         }
     }
 
+    // Converts WinForms-style "&" markers to Avalonia's "_" access-key prefix. A "&" only becomes an
+    // access key when it starts the string or follows whitespace (e.g. "&File"); a literal "&" inside
+    // a word (e.g. "R&B") is left untouched. "&&" still renders as a single literal "&".
     private static string Mnemonic(string text) =>
-        Regex.Replace(text.Replace("_", "__"), "&(&|.)", m => m.Groups[1].Value == "&" ? "&" : "_" + m.Groups[1].Value);
+        MnemonicRegex().Replace(text.Replace("_", "__"), m =>
+        {
+            var prefix = m.Groups[1].Value;
+            var ch = m.Groups[2].Value;
+            return ch == "&" ? prefix + "&" : prefix + "_&" + ch;
+        });
+
+    [GeneratedRegex(@"(^|\s)&(&|.)")]
+    private static partial Regex MnemonicRegex();
+
+    // The game writes statusText in English ("rent today!", "rent in 3 days"). Parsing the
+    // day count instead of matching exact strings keeps the mapping working across
+    // punctuation and plural variations; an unrecognized string still shows "Unknown".
+    private static string WeekdayKey(string status)
+    {
+        var text = status.ToLowerInvariant();
+        if (text.Contains("today")) return "WeekDaysMonday";
+        var match = RentInDaysRegex().Match(text);
+        if (match.Success && int.TryParse(match.Groups[1].Value, out var days) && days is >= 1 and <= 7)
+            return WeekdayKeys[(7 - days) % 7]; // Rent is always on Monday; count back from there.
+        return "WeekDaysUnknown";
+    }
+
+    private static readonly string[] WeekdayKeys =
+    [
+        "WeekDaysMonday", "WeekDaysTuesday", "WeekDaysWednesday", "WeekDaysThursday",
+        "WeekDaysFriday", "WeekDaysSaturday", "WeekDaysSunday"
+    ];
+
+    [GeneratedRegex(@"rent in (\d+) days?")]
+    private static partial Regex RentInDaysRegex();
 
     private static void Mark(IEnumerable<MenuItem> items, MenuItem selected)
     {
@@ -403,17 +508,37 @@ public partial class MainWindow : Window
             item.Click += ThemeMenuItem_Click;
             themeToolStripMenuItem.Items.Add(item);
         }
+
+        // Re-mark the selected theme so the checkmark survives a rebuild (e.g. after a language change).
+        // Match on the full theme identity, not just NameEN: NameEN can be null or duplicated
+        // across themes, which would re-mark the wrong entry.
+        var items = themeToolStripMenuItem.Items.OfType<MenuItem>().ToList();
+        var selected = _currentTheme is { } current
+            ? items.FirstOrDefault(i => i.Tag is AppTheme t && SameTheme(t, current))
+            : null;
+        if (selected != null) Mark(items, selected);
     }
+
+    private static bool SameTheme(AppTheme a, AppTheme b) =>
+        a.NameEN == b.NameEN && a.NameDE == b.NameDE && a.NameZH == b.NameZH &&
+        a.NameJA == b.NameJA && a.NameES == b.NameES && a.NamePT == b.NamePT &&
+        a.BGA == b.BGA && a.BGR == b.BGR && a.BGG == b.BGG && a.BGB == b.BGB &&
+        a.FGA == b.FGA && a.FGR == b.FGR && a.FGG == b.FGG && a.FGB == b.FGB;
 
     private void ThemeMenuItem_Click(object? sender, RoutedEventArgs e)
     {
         if (sender is not MenuItem { Tag: AppTheme theme } clicked) return;
+        _currentTheme = theme;
         Mark(themeToolStripMenuItem.Items.OfType<MenuItem>(), clicked);
 
         var background = new SolidColorBrush(theme.Background);
         var foreground = new SolidColorBrush(theme.Foreground);
-        double brightness = 0.299 * theme.BGR + 0.587 * theme.BGG + 0.114 * theme.BGB;
+        double alpha = theme.BGA / 255.0; // 0.0 = invisible, 1.0 = solid
+        double colorBrightness = 0.299 * theme.BGR + 0.587 * theme.BGG + 0.114 * theme.BGB;
+        double brightness = alpha * colorBrightness + (1 - alpha) * 128; // blend with mid-gray
         RequestedThemeVariant = brightness < 128 ? ThemeVariant.Dark : ThemeVariant.Light;
+        _logoWhite = brightness <= 127; // white logo on dark backgrounds, black otherwise
+        UpdateLogo();
 
         Resources["SystemRegionBrush"] = background;
         foreach (var state in new[] { "", "PointerOver", "Focused" })
@@ -430,12 +555,41 @@ public partial class MainWindow : Window
     private void LoadImages()
     {
         var folder = Path.Combine(AppContext.BaseDirectory, "Assets", "Images");
-        var logo = Path.Combine(folder, "logo.png");
+        _logoPath = Path.Combine(folder, "logo.svg");
         var picture = Path.Combine(folder, "pictureBox2.png");
         var icon = Path.Combine(folder, "app.ico");
-        if (File.Exists(logo)) pictureBox1.Source = new Bitmap(logo);
-        if (File.Exists(picture)) pictureBox2.Source = new Bitmap(picture);
+        UpdateLogo();
+        if (File.Exists(picture)) pictureBox2.Source = LoadBitmap(picture);
         if (File.Exists(icon)) Icon = new WindowIcon(icon);
+    }
+
+    // The SVG shapes carry no fill attribute, so a CSS rule is the simplest way to recolor
+    // the whole logo without editing the file. The source is recreated because SvgSource.Css
+    // is init-only.
+    private void UpdateLogo()
+    {
+        if (_logoPath is null || !File.Exists(_logoPath)) return;
+        if (_currentTheme is null)
+        {
+            // No theme picked yet: follow the effective (system) theme variant so the
+            // logo is visible on startup even when the OS defaults to dark.
+            _logoWhite = ActualThemeVariant == ThemeVariant.Dark;
+        }
+        if (pictureBox1.Source is SvgImage previous) previous.Source?.Dispose();
+        var fill = _logoWhite ? "#FFFFFF" : "#000000";
+        pictureBox1.Source = new SvgImage
+        {
+            Source = new SvgSource((Uri?)null) { Path = _logoPath, Css = $"path, polygon {{ fill: {fill}; }}" }
+        };
+    }
+
+    // Open the file ourselves and dispose the stream right after decoding, so the file
+    // handle is never left open. (Avalonia's Bitmap(string) overload happens to dispose it
+    // too, but that is an implementation detail we should not rely on.)
+    private static Bitmap LoadBitmap(string path)
+    {
+        using var stream = File.OpenRead(path);
+        return new Bitmap(stream);
     }
 
     // Works on Windows, Linux and macOS (the old "cmd /C start" was Windows only).
@@ -447,11 +601,27 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
+            // The OS may have no handler for this file type (e.g. .md on Linux/macOS).
+            // Fall back to showing the text content of local files instead of just erroring.
+            if (File.Exists(target))
+            {
+                try
+                {
+                    await SafeShow(Path.GetFileName(target), await File.ReadAllTextAsync(target));
+                    return;
+                }
+                catch { /* couldn't read it either; fall through to the error below */ }
+            }
             await Error($"{target}\n\n{ex.Message}");
         }
     }
 
-    private Task Error(string text) => Dialogs.Show(this, Loc.S("GenericErrorCaption"), text);
+    /// <summary>
+    /// Runs SafeShow with a GenericErrorCaption. If you want to have a custom caption, use SafeShow() instead.
+    /// </summary>
+    /// <param name="text">The Dialog Body Text</param>
+    /// <returns>The button the user clicked, or null if the window was closed.</returns>
+    private Task<string?> Error(string text) => SafeShow(Loc.S("GenericErrorCaption"), text);
 
     private void Button1_Click(object? sender, RoutedEventArgs e) => achievementsPanel.IsVisible = !achievementsPanel.IsVisible;
     private void Button2_Click(object? sender, RoutedEventArgs e) => visitedWebsiteGroupBox.IsVisible = !visitedWebsiteGroupBox.IsVisible;
@@ -492,8 +662,8 @@ public partial class MainWindow : Window
             try
             {
                 using var http = new HttpClient();
-                http.DefaultRequestHeaders.Add("User-Agent", "request"); // required by GitHub
-                using var response = await http.GetAsync("https://api.github.com/repos/Wehrmachtserdbeere/MDRG-Analyzer/releases/latest");
+                http.DefaultRequestHeaders.Add("User-Agent", "MDRG-Analyzer/" + AppVersion); // required by GitHub
+                using var response = await http.GetAsync("https://api.github.com/repos/Wehrmachtserdbeere/MDRG-Analyzer/releases/latest", _updateCheckCts.Token);
 
                 if (!response.IsSuccessStatusCode)
                 {
@@ -501,10 +671,10 @@ public partial class MainWindow : Window
                     return;
                 }
 
-                var tag = JObject.Parse(await response.Content.ReadAsStringAsync())["tag_name"]?.ToString();
+                var tag = JObject.Parse(await response.Content.ReadAsStringAsync(_updateCheckCts.Token))["tag_name"]?.ToString();
                 if (!Version.TryParse(tag?.TrimStart('v'), out var latest))
                 {
-                    await Error(Loc.S("GitResponseInvalidVersionFormatText"));
+                    await SafeShow(Loc.S("GenericErrorCaption"), Loc.S("GitResponseInvalidVersionFormatText"));
                     return;
                 }
 
@@ -514,20 +684,35 @@ public partial class MainWindow : Window
                     var text = Loc.S("GitResponseNewVersionAvailableText1") + current
                              + Loc.S("GitResponseNewVersionAvailableText2") + latest
                              + Loc.S("GitResponseNewVersionAvailableText3");
-                    if (await Dialogs.Show(this, Loc.S("GitResponseNewVersionAvailableCaption"), text, "Yes", "No") == "Yes")
+                    var yes = Loc.S("DialogYes");
+                    if (await SafeShow(Loc.S("GitResponseNewVersionAvailableCaption"), text, yes, Loc.S("DialogNo")) == yes)
                         Open(RepoUrl + "/releases/latest");
                 }
                 else if (!isStartup)
                 {
-                    await Dialogs.Show(this, Loc.S("GitResponseNewestVersionCaption"), Loc.S("GitResponseNewestVersionText"));
+                    await SafeShow(Loc.S("GitResponseNewestVersionCaption"), Loc.S("GitResponseNewestVersionText"));
                 }
                 return;
             }
+            catch (OperationCanceledException) { return; } // Window closed; stop quietly.
             catch (HttpRequestException ex) { failure = Loc.S("HttpRequestExceptionMessageText") + ex.Message; }
             catch (Exception ex) { failure = Loc.S("HttpRequestUnknownErrorMessageText") + ex.Message; }
 
-            if (await Dialogs.Show(this, Loc.S("GenericErrorCaption"), failure, "Retry", "Cancel") != "Retry")
+            var retry = Loc.S("DialogRetry");
+            if (await SafeShow(Loc.S("GenericErrorCaption"), failure, retry, Loc.S("DialogCancel")) != retry)
                 return;
         }
+    }
+
+    private async Task<string?> SafeShow(string title, string text, params string[] buttons)
+    {
+        // The window is gone, don't bother.
+        if (!IsLoaded || !IsVisible) return null;
+        try
+        {
+            return await Dialogs.Show(this, title, text, buttons);
+        }
+        catch (ObjectDisposedException) { return null; }
+        catch (InvalidOperationException) { return null; }
     }
 }

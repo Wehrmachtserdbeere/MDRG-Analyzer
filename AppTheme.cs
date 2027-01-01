@@ -50,7 +50,17 @@ public class AppTheme
                 File.WriteAllText(defaults, JsonConvert.SerializeObject(Defaults(), Formatting.Indented));
 
             foreach (var file in Directory.GetFiles(directory, "*.mdrg_theme"))
-                themes.AddRange(JsonConvert.DeserializeObject<List<AppTheme>>(File.ReadAllText(file)) ?? new());
+            {
+                // One malformed file must not drop the themes that follow it.
+                try
+                {
+                    themes.AddRange(JsonConvert.DeserializeObject<List<AppTheme>>(File.ReadAllText(file)) ?? new());
+                }
+                catch (Exception ex)
+                {
+                    Debug.WriteLine($"Skipping malformed theme file {file}: {ex.Message}");
+                }
+            }
         }
         catch (Exception ex)
         {

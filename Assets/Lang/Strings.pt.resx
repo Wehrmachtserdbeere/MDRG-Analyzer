@@ -451,6 +451,9 @@ Erro:
   <data name="groupBox37.Text" xml:space="preserve">
     <value>Entrou no rabo</value>
   </data>
+  <data name="InvalidSaveFileError" xml:space="preserve">
+    <value>Este ficheiro não é um ficheiro de gravação válido do MDRG.</value>
+  </data>
   <data name="SavedataLoadingUnknownError" xml:space="preserve">
     <value>O programa deparou-se com um erro desconhecido. Entre em contacto comigo no Discord ou abra um problema.
 
@@ -709,7 +712,7 @@ Antes da versão 0.90, os seus ficheiros guardados eram guardados no seguinte di
 [ C:\Utilizadores\&lt;O TEU NOME DE UTILIZADOR&gt;\AppData\LocalLow\IncontinentCell\A minha namorada robô distópica\Saves]
 Na versão 0.90 e seguintes, o ficheiro guardado exportado estará no local onde o guardou.
 
-Direitos de autor © 2023-2025 Strawberry Software. Todos os direitos reservados.
+Direitos de autor © 2023-2027 Strawberry Software. Todos os direitos reservados.
 "MDRG Analyser" é uma criação independente da Strawberry Software e não é afiliado nem endossado pela Incontinent Cell. O conteúdo do jogo e a propriedade intelectual relacionada são propriedade exclusiva da Incontinent Cell.</value>
   </data>
   <data name="websitesCheckBoxes.Items2" xml:space="preserve">
@@ -900,5 +903,20 @@ Ao enviar correções, informe o idioma e anexe os arquivos de localização cor
     <value>Seu arquivo de salvamento é "null". Por favor, reexporte seu arquivo de salvamento e tente novamente. Certifique-se de carregar apenas arquivos .mdrg e apenas arquivos exportados.
 
 Se a seção "savedata" não estiver vazia e ainda assim não funcionar, não hesite em pedir ajuda. Você pode abrir um issue no GitHub onde poderei ajudar, ou pode me contatar diretamente no servidor Discord do MDRG. No servidor Discord, você encontrará um tópico chamado "MDRG Analyzer" no fórum de Mods mais recente. Informe os detalhes do seu problema lá, e eu ajudarei a resolver.</value>
+  </data>
+  <data name="DialogOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="DialogYes" xml:space="preserve">
+    <value>Sim</value>
+  </data>
+  <data name="DialogNo" xml:space="preserve">
+    <value>Não</value>
+  </data>
+  <data name="DialogRetry" xml:space="preserve">
+    <value>Tentar novamente</value>
+  </data>
+  <data name="DialogCancel" xml:space="preserve">
+    <value>Cancelar</value>
   </data>
 </root>

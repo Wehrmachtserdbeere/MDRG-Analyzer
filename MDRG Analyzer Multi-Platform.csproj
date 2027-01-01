@@ -16,5 +16,17 @@
       <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
       <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
     </PackageReference>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="Svg.Controls.Skia.Avalonia" Version="12.0.0.17" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The .resx files are read as plain files at run time, not compiled. -->
+    <EmbeddedResource Remove="Assets\Lang\**" />
+    <None Remove="Assets\Lang\**;Assets\Images\**" />
+    <None Include="Assets\Lang\**;Assets\Images\**" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="README.md;Instruction-Video.mp4;Build-Instructions.txt;Measure-Usage.ps1" CopyToOutputDirectory="PreserveNewest" />
+    <!-- AppTheme.LoadAll scans BaseDirectory/themes, so the example theme must land there too. -->
+    <None Update="ExampleTheme.mdrg_theme" Link="themes\ExampleTheme.mdrg_theme" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

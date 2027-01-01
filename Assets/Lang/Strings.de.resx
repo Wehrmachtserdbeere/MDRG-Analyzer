@@ -448,6 +448,9 @@ Fehler:
   <data name="groupBox37.Text" xml:space="preserve">
     <value>In Hintern gekom.</value>
   </data>
+  <data name="InvalidSaveFileError" xml:space="preserve">
+    <value>Dies ist keine gültige MDRG-Speicherdatei.</value>
+  </data>
   <data name="SavedataLoadingUnknownError" xml:space="preserve">
     <value>Im Programm ist ein unbekannter Fehler aufgetreten. Bitte kontaktiere mich über Discord oder melde ein Problem.
 
@@ -682,7 +685,7 @@ Vor 0.90 wurden deine Speicherdateien im folgenden Verzeichnis gespeichert:
 [ C:\Benutzer\&lt;DEIN BENUTZERNAME&gt;\AppData\LocalLow\IncontinentCell\My Dystopian Robot Girlfriend\Saves ]
 In Version 0.90 und höher befindet sich deine exportierte Speicherdatei an dem Speicherort, an dem du diese gespeichert hast.
 
-Copyright © 2023-2025 Strawberry Software. Alle Rechte vorbehalten.
+Copyright © 2023-2027 Strawberry Software. Alle Rechte vorbehalten.
 "MDRG Analyzer" ist eine unabhängige Kreation von Strawberry Software und ist weder mit Incontinent Cell verbunden noch wird es von Incontinent Cell unterstützt. Die Spielinhalte und das damit verbundene geistige Eigentum sind das alleinige Eigentum von Incontinent Cell.</value>
   </data>
   <data name="websitesCheckBoxes.Items2" xml:space="preserve">
@@ -872,5 +875,20 @@ Wenn du Verbesserungen schicken möchtest, dann gib die Sprache an, und füge di
     <value>Deine Speicherdatei ist "null". Bitte exportiere deine Speicherdatei erneut und versuche es nochmal. Geh sicher, dass du nur exportierte .mdrg Dateien lädst.
 
 Falls der Abschnitt "savedata" nicht leer ist und es trotzdem nicht funktioniert, melde dich einfach bei mir. Du kannst ein Problem auf GitHub öffnen, und ich helfe dir weiter, oder du kannst mich direkt im MDRG Discord-Server kontaktieren. Im Discord-Server findest du einen Thread mit dem Titel "MDRG Analyzer" im neuesten Mods-Forum. Schreib mir dort die Details zu deinem Problem, und ich werde dir weiterhelfen.</value>
+  </data>
+  <data name="DialogOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="DialogYes" xml:space="preserve">
+    <value>Ja</value>
+  </data>
+  <data name="DialogNo" xml:space="preserve">
+    <value>Nein</value>
+  </data>
+  <data name="DialogRetry" xml:space="preserve">
+    <value>Wiederholen</value>
+  </data>
+  <data name="DialogCancel" xml:space="preserve">
+    <value>Abbrechen</value>
   </data>
 </root>

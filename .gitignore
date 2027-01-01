@@ -9,6 +9,9 @@ Built Versions/
 *.user
 *.suo
 
+# Github
+.git/
+
 # Save files, backups and temporary files
 *.mdrg
 *.tmp

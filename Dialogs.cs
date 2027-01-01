@@ -13,7 +13,7 @@ public static class Dialogs
     /// <returns>The label of the button pressed, or null if the window was closed.</returns>
     public static Task<string?> Show(Window owner, string title, string text, params string[] buttons)
     {
-        if (buttons.Length == 0) buttons = new[] { "OK" };
+        if (buttons.Length == 0) buttons = new[] { Loc.S("DialogOk") };
 
         var window = new Window
         {

@@ -446,6 +446,9 @@ Xiaoye - 中国語、スペイン語、ポルトガル語の翻訳
   <data name="groupBox37.Text" xml:space="preserve">
     <value>お尻の中に入ってきた</value>
   </data>
+  <data name="InvalidSaveFileError" xml:space="preserve">
+    <value>これは有効な MDRG セーブファイルではありません。</value>
+  </data>
   <data name="SavedataLoadingUnknownError" xml:space="preserve">
     <value>プログラムで不明なエラーが発生しました。Discord で私に連絡するか、問題を報告してください。
 
@@ -758,7 +761,7 @@ Xiaoye - 中国語、スペイン語、ポルトガル語の翻訳
 [C:\Users\&lt;ユーザー名&gt;\AppData\LocalLow\IncontinentCell\My Dystopian Robot Girlfriend\Saves]
 バージョン0.90以降では、エクスポートされた保存ファイルは、保存した場所にあります。
 
-Copyright © 2023-2025 Strawberry Software。無断複写・転載を禁じます。
+Copyright © 2023-2027 Strawberry Software。無断複写・転載を禁じます。
 「MDRG Analyzer」は、Strawberry Softwareによる独立した作品であり、Incontinent Cellとは提携しておらず、承認もされていません。ゲームコンテンツおよび関連する知的財産は、Incontinent Cell の独占所有物です。</value>
   </data>
   <data name="websitesCheckBoxes.Items2" xml:space="preserve">
@@ -3565,5 +3568,20 @@ When submitting fixes, please state the language and attach the corrected locali
     <value>保存データが「null」です。セーブデータを再エクスポートして、もう一度お試しください。必ず.mdrgファイルのみ、そしてエクスポートされたファイルのみを読み込んでください。
 
 「savedata」セクションが空でなく、それでも動作しない場合は、ぜひサポートを求めてください。GitHubでIssueを作成していただければ、さらにお手伝いします。または、MDRG Discordサーバーで直接ご連絡ください。Discordサーバー内には、最新のModsフォーラムに「MDRG Analyzer」というスレッドがあります。問題の詳細をそちらにお知らせいただければ、さらにサポートいたします。</value>
+  </data>
+  <data name="DialogOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="DialogYes" xml:space="preserve">
+    <value>はい</value>
+  </data>
+  <data name="DialogNo" xml:space="preserve">
+    <value>いいえ</value>
+  </data>
+  <data name="DialogRetry" xml:space="preserve">
+    <value>再試行</value>
+  </data>
+  <data name="DialogCancel" xml:space="preserve">
+    <value>キャンセル</value>
   </data>
 </root>

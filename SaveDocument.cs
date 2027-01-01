@@ -8,6 +8,12 @@ using Newtonsoft.Json.Linq;
 
 namespace MDRG_Analyzer_Multi_Platform;
 
+/// <summary>Thrown when a file parses as JSON but is not a valid MDRG save file.</summary>
+public sealed class InvalidSaveFileException : Exception
+{
+    public InvalidSaveFileException(string message) : base(message) { }
+}
+
 /// <summary>Reads and writes a save file. Contains no UI code.</summary>
 public sealed class SaveDocument
 {
@@ -34,11 +40,31 @@ public sealed class SaveDocument
         return JObject.Load(reader);
     }
 
-    public int SlotCount => ((JArray)_root["saves"]!).Count;
+    // Structural validation: a file that parses as JSON but lacks the expected shape
+    // is reported as "not a valid MDRG save file" instead of throwing NullReferenceException.
+    private static JArray ValidSaves(JObject root) => root["saves"] as JArray
+        ?? throw new InvalidSaveFileException("The file has no \"saves\" array.");
 
-    private JToken Slot(int index) => _root["saves"]![index]!;
+    private static JToken ValidSlot(JArray saves, int index)
+    {
+        if (index < 0 || index >= saves.Count)
+            throw new ArgumentOutOfRangeException(nameof(index), index, "Save slot index is out of range.");
+        return saves[index];
+    }
 
-    public JObject SaveData(int index) => Parse(Slot(index)["savedata"]!.ToString());
+    private static JObject ValidSlotData(JToken slot, int index)
+    {
+        var raw = slot["savedata"];
+        if (raw == null || raw.Type == JTokenType.Null)
+            throw new InvalidSaveFileException($"Save slot {index + 1} has no \"savedata\" field.");
+        return Parse(raw.ToString());
+    }
+
+    public int SlotCount => ValidSaves(_root).Count;
+
+    private JToken Slot(int index) => ValidSlot(ValidSaves(_root), index);
+
+    public JObject SaveData(int index) => ValidSlotData(Slot(index), index);
 
     public int SlotNumber(int index) => Slot(index).Value<int>("slot");
     public long IngameTime(int index) => Slot(index).Value<long>("ingameTime");
@@ -59,6 +85,21 @@ public sealed class SaveDocument
         _ => token.ToString(Formatting.None)
     };
 
+    /// <summary>
+    /// Reads a boolean from JSON. Tolerates unexpected types (string, number, null, missing)
+    /// by interpreting them sensibly instead of throwing, so one odd value can't break the
+    /// whole load or save.
+    /// </summary>
+    public static bool ReadBool(JToken? token) => token switch
+    {
+        null or { Type: JTokenType.Null } => false,
+        { Type: JTokenType.Boolean } b => b.Value<bool>(),
+        { Type: JTokenType.String } s => TryParseBool(s.Value<string>()!, out var parsed) && parsed,
+        { Type: JTokenType.Integer } i => i.Value<long>() != 0,
+        { Type: JTokenType.Float } f => f.Value<double>() != 0,
+        _ => false
+    };
+
     // Converts edited text back to the type the value had, so numbers stay numbers.
     private static JToken Convert(string key, JToken old, string text)
     {
@@ -69,7 +110,7 @@ public sealed class SaveDocument
                 return i;
             case JTokenType.Float when double.TryParse(text, NumberStyles.Float, inv, out var d):
                 return d;
-            case JTokenType.Boolean when bool.TryParse(text, out var b):
+            case JTokenType.Boolean when TryParseBool(text, out var b):
                 return b;
             case JTokenType.String or JTokenType.Null:
                 return text;
@@ -78,6 +119,26 @@ public sealed class SaveDocument
             default:
                 throw new FormatException($"\"{text}\" is not a valid value for {key}.");
         }
+    }
+
+    // Picks a JSON type for a key the slot does not have yet, so numbers stay numbers.
+    private static JToken Infer(string key, string text)
+    {
+        var inv = CultureInfo.InvariantCulture;
+        if (long.TryParse(text, NumberStyles.Integer, inv, out var i)) return i;
+        if (double.TryParse(text, NumberStyles.Float, inv, out var d)) return d;
+        if (TryParseBool(text, out var b)) return b;
+        return text;
+    }
+
+    // Parses booleans explicitly invariant, so round-tripping with Display
+    // (which renders True/False) never depends on the current culture.
+    private static bool TryParseBool(string text, out bool value)
+    {
+        if (string.Equals(text, "True", StringComparison.OrdinalIgnoreCase)) { value = true; return true; }
+        if (string.Equals(text, "False", StringComparison.OrdinalIgnoreCase)) { value = false; return true; }
+        value = false;
+        return false;
     }
 
     public sealed record Edits(
@@ -93,19 +154,27 @@ public sealed class SaveDocument
     public void Save(int index, Edits edits)
     {
         var root = (JObject)_root.DeepClone(); // nothing changes if anything fails
-        var slot = root["saves"]![index]!;
-        var data = Parse(slot["savedata"]!.ToString());
+        var slot = ValidSlot(ValidSaves(root), index);
+        var data = ValidSlotData(slot, index);
         string before = data.ToString(Formatting.None);
 
         foreach (var (key, text) in edits.Values)
         {
             var old = data[key];
-            // Only write values that exist in this slot and were actually changed.
-            if (old == null || Display(old).ReplaceLineEndings("\n") == text.ReplaceLineEndings("\n")) continue;
+            if (old == null)
+            {
+                // The slot lacks this key. Add it so the user's edit is not silently
+                // discarded; empty text means there is nothing to write.
+                if (text.ReplaceLineEndings("\n") == "") continue;
+                data[key] = Infer(key, text);
+                continue;
+            }
+            // Only write values that were actually changed.
+            if (Display(old).ReplaceLineEndings("\n") == text.ReplaceLineEndings("\n")) continue;
             data[key] = Convert(key, old, text);
         }
 
-        if (edits.LightSwitchOn != (data.Value<bool?>("lightSwitchOn") ?? false))
+        if (edits.LightSwitchOn != ReadBool(data["lightSwitchOn"]))
             data["lightSwitchOn"] = edits.LightSwitchOn;
 
         if (data.ToString(Formatting.None) != before)
@@ -119,11 +188,28 @@ public sealed class SaveDocument
 
         if (root["achievements"] is JObject achievements)
             achievements["values"] = Merge(achievements["values"], edits.KnownAchievements, edits.CheckedAchievements);
-        root["visitedWebsites"] = Merge(root["visitedWebsites"], edits.KnownWebsites, edits.CheckedWebsites);
+
+        // Only touch visitedWebsites when the merge actually changes it, so a save with no
+        // website edits doesn't gain an empty array the game never wrote.
+        var websites = Merge(root["visitedWebsites"], edits.KnownWebsites, edits.CheckedWebsites);
+        if (root["visitedWebsites"] != null || websites.Count > 0)
+            root["visitedWebsites"] = websites;
+
+        // Nothing changed: leave the file (and its mtime/hash) untouched.
+        if (JToken.DeepEquals(root, _root)) return;
 
         string temp = FilePath + ".tmp";
-        File.WriteAllText(temp, root.ToString(_indented ? Formatting.Indented : Formatting.None));
-        File.Move(temp, FilePath, overwrite: true);
+        try
+        {
+            File.WriteAllText(temp, root.ToString(_indented ? Formatting.Indented : Formatting.None));
+            File.Move(temp, FilePath, overwrite: true);
+        }
+        catch
+        {
+            // Clean up the temp file (partial write or failed move) before rethrowing.
+            try { File.Delete(temp); } catch { /* best-effort cleanup */ }
+            throw;
+        }
         _root = root;
     }
 
