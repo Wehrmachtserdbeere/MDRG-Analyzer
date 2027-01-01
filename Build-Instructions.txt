@@ -51,6 +51,25 @@ For Intel Macs, replace osx-arm64 with osx-x64 (twice).
 - Languages switch.
 - Saving and backup work (use a COPY of a save file).
 
+7A. NAMING CONVENTION
+--------------------------
+- Zip files are to be named using the following scheme:
+
+[ MDRG.Analyzer.major.minor.patch.SYSTEM.7z ]
+
+Examples:
+
+[ MDRG.Analyzer.2.0.0.WIN-64.7z ]
+[ MDRG.Analyzer.2.0.1.OSX-ARM64.7z ]
+[ MDRG.Analyzer.2.0.1.LINUX-64.7z ]
+
+7B. AI INSTRUCTIONS
+--------------------------
+- Aim for the smallest file size when zipping.
+- Prefer the .7z over the .zip format
+- Good starting parameters are [ LZMA2, -mx=9 ]
+- Use the App Version found in MainWindow.axaml.cs
+
 
 NOTES FOR USERS
 ---------------
