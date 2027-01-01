@@ -41,8 +41,15 @@ For Intel Macs, replace osx-arm64 with osx-x64 (twice).
 5. BEFORE ZIPPING
 -----------------
 - Delete any .pdb files in the release folder.
+- Double-check to delete "libSkiaSharp.pdb" and "libHarfBuzzSharp.pdb"
 - Keep the Assets folder next to the program.
 - Zip each platform's folder separately.
+
+As of Version 2.0.1, your zipped files should have approximately these file sizes:
+
+LINUX: 8,905 KB
+OSX: 10,998 KB
+WIN: 9,957 KB
 
 
 6. TEST THE PUBLISHED COPY

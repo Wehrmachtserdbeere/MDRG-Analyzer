@@ -25,7 +25,8 @@
     <EmbeddedResource Remove="Assets\Lang\**" />
     <None Remove="Assets\Lang\**;Assets\Images\**" />
     <None Include="Assets\Lang\**;Assets\Images\**" CopyToOutputDirectory="PreserveNewest" />
-    <None Update="README.md;Instruction-Video.mp4;Build-Instructions.txt;Measure-Usage.ps1" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Docs and video stay in the dev output but are kept out of published releases. -->
+    <None Update="README.md;Instruction-Video.mp4;Build-Instructions.txt;Measure-Usage.ps1" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
     <!-- AppTheme.LoadAll scans BaseDirectory/themes, so the example theme must land there too. -->
     <None Update="ExampleTheme.mdrg_theme" Link="themes\ExampleTheme.mdrg_theme" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
