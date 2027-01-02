@@ -41,6 +41,11 @@ public partial class MainWindow : Window
         InitializeComponent();
         LoadImages();
         ChangeLanguage("en");
+        // Build the Debug tab's wrapped rows only when the tab is first shown.
+        tabPage3.PropertyChanged += (_, e) =>
+        {
+            if (e.Property == IsVisibleProperty && tabPage3.IsVisible) BuildDebugRows();
+        };
         Opened += async (_, _) =>
         {
             await CheckForUpdate(isStartup: true);
@@ -140,7 +145,7 @@ public partial class MainWindow : Window
             _slot = -1;
             AddRadioButtons(count);
             ClearValues(); // don't keep showing the previous file's values until a slot is picked
-            ShowDebugText(save.Content);
+            InvalidateDebugRows(); // no serialization here; the Debug tab re-reads _save when shown
         }
         catch (InvalidSaveFileException ex)
         {

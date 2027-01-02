@@ -39,17 +39,21 @@ public sealed class SaveDocument
     private readonly bool _indented;
 
     public string FilePath { get; }
-    public string Content { get; }
 
     private SaveDocument(string path, string content)
     {
         FilePath = path;
-        Content = content;
         _indented = content.Contains('\n');
         _root = Parse(content);
     }
 
     public static SaveDocument Load(string path) => new(path, File.ReadAllText(path));
+
+    /// <summary>
+    /// The document as JSON text, regenerated from the parsed DOM on demand.
+    /// The raw file text is not retained, so only the DOM is kept in memory.
+    /// </summary>
+    public string ToJson() => _root.ToString(_indented ? Formatting.Indented : Formatting.None);
 
     // Keep date-like strings exactly as they are written in the file.
     private static JObject Parse(string json)
